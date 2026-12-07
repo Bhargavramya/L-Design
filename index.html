@@ -274,6 +274,8 @@ body.simple #easyBar.on{display:flex}
 #vpad .seg2{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 #vpad .seg2 button{min-width:44px;height:38px;border:0;border-radius:9px;background:transparent;color:var(--fg);font:700 13px var(--ui);cursor:pointer}
 #vpad .seg2 button[aria-pressed="true"]{background:var(--accent);color:#fff}
+#vpad #vpMap{height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:600 13px var(--ui);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#vpad #vpMap[hidden]{display:none}
 #vpad #vpWalk{height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:600 13px var(--ui);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 #vpad #vpWalk[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 #vpad button:active{transform:scale(.95)}
@@ -470,7 +472,7 @@ body.focus #focusExit{display:grid}
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4 12a4 4 0 0 0 1 7.9z"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
@@ -548,7 +550,7 @@ body.focus #focusExit{display:grid}
 <div id="app">
   <div id="titlebar">
     <button class="ibtn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
-    <div class="brand"><b id="dTitle">Decor 3D</b><span id="ver">Decor 3D v1.16</span><span id="status">Opening…</span></div>
+    <div class="brand"><b id="dTitle">Decor 3D</b><span id="ver">Decor 3D v1.17</span><span id="status">Opening…</span></div>
     <button class="ibtn" id="designsBtn" aria-label="Home: my designs" title="Home: my designs"><svg class="i"><use href="#i-folder"/></svg></button>
     <button class="ibtn" id="searchBtn" aria-label="Search tools" title="Search tools (Shift+S)"><svg class="i"><use href="#i-search"/></svg></button>
     <button class="ibtn" id="undo" aria-label="Undo" title="Undo (Cmd+Z)" disabled><svg class="i"><use href="#i-undo"/></svg></button>
@@ -565,7 +567,7 @@ body.focus #focusExit{display:grid}
   <div id="main">
     <div id="stage">
       <div id="vpad"><div class="seg2" role="group" aria-label="View"><button data-vmode="3d" aria-pressed="true">3D</button><button data-vmode="2d" aria-pressed="false">2D</button></div>
-        <button id="vpWalk" aria-pressed="false"><svg class="i"><use href="#i-walk"/></svg>Walk</button></div>
+        <button id="vpWalk" aria-pressed="false"><svg class="i"><use href="#i-walk"/></svg>Walk</button><button id="vpMap" hidden title="Open the venue in Google Maps"><svg class="i"><use href="#i-pin"/></svg>Map</button></div>
       <div id="walkPad" role="group" aria-label="Walk controls"><div class="wgrid">
         <button data-w="f" aria-label="Walk forward"><svg class="i"><use href="#i-up"/></svg></button><button data-w="l" aria-label="Turn left"><svg class="i"><use href="#i-chev-l"/></svg></button>
         <button data-w="b" aria-label="Walk back"><svg class="i"><use href="#i-down"/></svg></button><button data-w="r" aria-label="Turn right"><svg class="i"><use href="#i-chev-r"/></svg></button></div>
@@ -2086,7 +2088,7 @@ function snapshotDesign(){
     items:items.map(o=>serialize(o,true)),scenes:design.scenes,look:Object.assign({},look),venueBg:design.venueBg||null,compSeq,
     tagHidden:[...tagHidden],dims:showDims,axes:axesLines?axesLines.visible:true,
     photos:M.filter(m=>m.cat==='My photos').map(m=>({id:m.id,name:m.name,url:m.url,tile:m.tile})),
-    quote:design.quote||null,venue:design.venue||null,guests:design.guests||null,thumb:designThumb(),mirrorX:mirrorX||0,cam:planMode&&planPrev?{p:planPrev.p.toArray(),t:planPrev.t.toArray()}:{p:camera.position.toArray(),t:controls.target.toArray()}};
+    quote:design.quote||null,venue:design.venue||null,guests:design.guests||null,location:design.location||null,thumb:designThumb(),mirrorX:mirrorX||0,cam:planMode&&planPrev?{p:planPrev.p.toArray(),t:planPrev.t.toArray()}:{p:camera.position.toArray(),t:controls.target.toArray()}};
 }
 function clearScene(){
   cancelDraft(); tc.detach(); select(null); stopTour();
@@ -2094,13 +2096,13 @@ function clearScene(){
   undoS.length=0; redoS.length=0; syncHist();
   guides.splice(0).forEach(g=>{guideGroup.remove(g.l); g.el.remove();});
 }
-function loadDesign(d){ setTimeout(()=>{ try{ refreshGuestLabels(); }catch(e){} },250);
+function loadDesign(d){ setTimeout(()=>{ try{ refreshGuestLabels(); syncMapBtn(); }catch(e){} },250);
   loading=true; if(planMode) setPlanMode(false,true); clearScene();
   (d.photos||[]).forEach(ensurePhoto);
   tagHidden.clear(); (d.tagHidden||[]).forEach(t=>tagHidden.add(t));
   (d.items||[]).forEach(x=>{ try{ deserialize(x); }catch(e){ console.warn('Skipped an item that could not load',e); } });
   compSeq=Math.max(d.compSeq||3,3);
-  design={id:d.id,name:d.name||'Untitled setup',created:d.created||Date.now(),updated:d.updated||Date.now(),scenes:d.scenes||[],venueBg:d.venueBg||null,quote:d.quote||null,venue:d.venue||null,thumb:d.thumb||null,guests:d.guests||null}; try{ mirrorX=d.mirrorX||0; mirLast.clear(); }catch(e){}
+  design={id:d.id,name:d.name||'Untitled setup',created:d.created||Date.now(),updated:d.updated||Date.now(),scenes:d.scenes||[],venueBg:d.venueBg||null,quote:d.quote||null,venue:d.venue||null,thumb:d.thumb||null,guests:d.guests||null,location:d.location||null}; try{ mirrorX=d.mirrorX||0; mirLast.clear(); }catch(e){}
   Object.assign(look,{grid:false},d.look||{}); showDims=d.dims!==false; if(axesLines) axesLines.visible=d.axes!==false;
   if(design.venueBg) loadVenueTex(design.venueBg); else venueTex=null;
   if(d.cam){ camera.position.fromArray(d.cam.p); controls.target.fromArray(d.cam.t); }
@@ -3821,7 +3823,7 @@ function openSkpHelp(){ toast('A .skp file can only be opened by SketchUp. In Sk
 
 $('#daeFile').addEventListener('change',e=>{ const f=e.target.files; if(f&&f.length) importSketchUp(f).catch(err=>bad('Could not open that file: '+err.message)); e.target.value=''; });
 /* ===================== Round 4: settings, quotation, stock, PDF, favourites ===================== */
-const APP_VER='v1.16';
+const APP_VER='v1.17';
 const SET={rates:{},stock:{},favs:[],recent:[],lib:null,_u:0};
 async function settingsLoad(){
   let v=await idbReq('readonly',st=>st.get('settings'));
@@ -5296,7 +5298,7 @@ function designThumb(){ try{ if(planMode||$('#vp').classList.contains('on')||!$(
     thumbCache={id:design.id,url:c.toDataURL('image/jpeg',.62),t:Date.now()}; design.thumb=thumbCache.url; return thumbCache.url; }catch(e){ return design.thumb||null; } }
 
 /* ready designs shipped with the app: added once to My designs on every device (phone, PC app, Mac, Android) */
-const SEED_DESIGNS=[{id:'d-hall-60x100',file:'designs/function-hall-60x100.json',ver:'2'}];
+const SEED_DESIGNS=[{id:'d-hall-60x100',file:'designs/function-hall-60x100.json',ver:'2'},{id:'d-green-city',file:'designs/green-city-function-hall.json',ver:'1'}];
 async function seedDesigns(){ for(const sd of SEED_DESIGNS){ const flag='decor3d.seed.'+sd.id; let had=null; try{ had=localStorage.getItem(flag); if(had===sd.ver) continue; }catch(e){ continue; }
   try{ const ex=await getDesign(sd.id); if(!had&&ex){ localStorage.setItem(flag,sd.ver); continue; } if(had&&!ex){ localStorage.setItem(flag,sd.ver); continue; }
     const r=await fetch(sd.file,{cache:'no-cache'}); if(!r.ok) continue; const d=await r.json(); d.id=sd.id; d.updated=Date.now(); await putDesign(d); try{ queueCloud(d); }catch(e){} localStorage.setItem(flag,sd.ver); if(ex&&design.id===sd.id) loadDesign(d); }catch(e){} } }
@@ -5453,6 +5455,8 @@ setSimple(simple,true);
 /* ---- 2D / 3D switch ---- */
 function syncViewPad(){ $$('#vpad [data-vmode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.vmode==='2d')===!!planMode))); }
 $$('#vpad [data-vmode]').forEach(b=>b.onclick=()=>{ if(walk) stopWalk(); const two=b.dataset.vmode==='2d'; if(two!==!!planMode) setPlanMode(two); syncViewPad(); buzz(6); });
+function syncMapBtn(){ const b=$('#vpMap'); if(b) b.hidden=!(design&&design.location&&design.location.url); }
+$('#vpMap').onclick=()=>{ const l=design.location; if(l&&l.url){ window.open(l.url,'_blank','noopener'); buzz(6); } };
 $('#vpWalk').onclick=()=>{ walk?stopWalk():startWalk(); buzz(8); };
 
 /* ---- walk-through like a guest ---- */
