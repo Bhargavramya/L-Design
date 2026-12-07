@@ -5299,7 +5299,7 @@ function designThumb(){ try{ if(planMode||$('#vp').classList.contains('on')||!$(
 
 /* ready designs shipped with the app: added once to My designs on every device (phone, PC app, Mac, Android) */
 const SEED_DESIGNS=[{id:'d-hall-60x100',file:'designs/function-hall-60x100.json',ver:'2'},{id:'d-green-city',file:'designs/green-city-function-hall.json',ver:'5'}];
-async function seedDesigns(){ for(const sd of SEED_DESIGNS){ const flag='decor3d.seed.'+sd.id; let had=null; try{ had=localStorage.getItem(flag); if(had===sd.ver) continue; }catch(e){ continue; }
+async function seedDesigns(){ for(const sd of SEED_DESIGNS){ const flag='decor3d.seed.'+sd.id; let had=null; try{ had=localStorage.getItem(flag); if(had===sd.ver){ if(!localStorage.getItem(flag+'.at')){ const ex0=await getDesign(sd.id); if(ex0) localStorage.setItem(flag+'.at',String(ex0.updated||Date.now())); } continue; } }catch(e){ continue; }
   try{ const ex=await getDesign(sd.id); if(!had&&ex){ localStorage.setItem(flag,sd.ver); continue; } if(had&&!ex){ localStorage.setItem(flag,sd.ver); continue; }
     const r=await fetch(sd.file,{cache:'no-cache'}); if(!r.ok) continue; const d=await r.json(); d.id=sd.id; d.updated=Date.now();
     const at=+(localStorage.getItem(flag+'.at')||0); const edited=ex&&at&&(ex.updated||0)>at+60000;
