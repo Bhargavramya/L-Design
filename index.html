@@ -3823,7 +3823,7 @@ function openSkpHelp(){ toast('A .skp file can only be opened by SketchUp. In Sk
 
 $('#daeFile').addEventListener('change',e=>{ const f=e.target.files; if(f&&f.length) importSketchUp(f).catch(err=>bad('Could not open that file: '+err.message)); e.target.value=''; });
 /* ===================== Round 4: settings, quotation, stock, PDF, favourites ===================== */
-const APP_VER='v1.17';
+const APP_VER='v1.18';
 const SET={rates:{},stock:{},favs:[],recent:[],lib:null,_u:0};
 async function settingsLoad(){
   let v=await idbReq('readonly',st=>st.get('settings'));
@@ -5298,7 +5298,7 @@ function designThumb(){ try{ if(planMode||$('#vp').classList.contains('on')||!$(
     thumbCache={id:design.id,url:c.toDataURL('image/jpeg',.62),t:Date.now()}; design.thumb=thumbCache.url; return thumbCache.url; }catch(e){ return design.thumb||null; } }
 
 /* ready designs shipped with the app: added once to My designs on every device (phone, PC app, Mac, Android) */
-const SEED_DESIGNS=[{id:'d-hall-60x100',file:'designs/function-hall-60x100.json',ver:'2'},{id:'d-green-city',file:'designs/green-city-function-hall.json',ver:'5'}];
+const SEED_DESIGNS=[{id:'d-hall-60x100',file:'designs/function-hall-60x100.json',ver:'2'},{id:'d-green-city',file:'designs/green-city-function-hall.json',ver:'6'}];
 async function seedDesigns(){ for(const sd of SEED_DESIGNS){ const flag='decor3d.seed.'+sd.id; let had=null; try{ had=localStorage.getItem(flag); if(had===sd.ver){ if(!localStorage.getItem(flag+'.at')){ const ex0=await getDesign(sd.id); if(ex0) localStorage.setItem(flag+'.at',String(ex0.updated||Date.now())); } continue; } }catch(e){ continue; }
   try{ const ex=await getDesign(sd.id); if(!had&&ex){ localStorage.setItem(flag,sd.ver); continue; } if(had&&!ex){ localStorage.setItem(flag,sd.ver); continue; }
     const r=await fetch(sd.file,{cache:'no-cache'}); if(!r.ok) continue; const d=await r.json(); d.id=sd.id; d.updated=Date.now();
