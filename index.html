@@ -413,6 +413,40 @@ body.focus #focusExit{display:grid}
   #trayToggle{display:grid}
 }
 .themechip{gap:6px}.tdots{display:inline-flex}.tdots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--surface);margin-left:-4px;display:block}.tdots i:first-child{margin-left:0}
+
+/* ---- venue map ---- */
+#sm{position:absolute;inset:0;z-index:19;background:var(--bg);display:none;flex-direction:column}#sm.on{display:flex}
+#sm .smh,#sm .smt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+#sm .smh b{font-size:17px;margin-right:auto}
+#sm .smt{gap:6px}#sm .smt .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+#sm .chip svg.i{width:18px;height:18px}
+#smBody{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0}
+#smStage{position:relative;overflow:hidden;touch-action:none;background:#fbfaf6}
+#smSvg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;-webkit-user-select:none;user-select:none}
+#smZoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+#smZoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 18px var(--ui)}
+#smEmpty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:300px;text-align:center;color:#6f6670;font-size:14px;pointer-events:none}
+#smEmpty b{display:block;color:#231c24;font-size:17px;margin-bottom:6px}
+#smIn{background:var(--surface);border-left:1px solid var(--line);padding:14px;overflow-y:auto}
+#smIn h3{margin:0 0 4px;font-size:17px}#smIn p{margin:0 0 10px;color:var(--muted);font-size:13px}
+#smIn label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+#smIn input[type=text],#smIn input[type=number],#smIn select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);padding:0 10px;font:16px var(--ui);width:100%;-webkit-user-select:text;user-select:text}
+#smIn .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#smIn .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+#smIn .acts .chip{justify-content:center;height:44px}
+#smIn,#smIn *{box-sizing:border-box;min-width:0}#smIn .smsw{display:grid;grid-template-columns:repeat(6,34px);gap:6px;margin:4px 0 12px}
+#smIn .smsw button{width:34px;height:34px;padding:0;margin:0;display:block;border-radius:8px;border:2px solid var(--line);cursor:pointer}
+#smIn .smsw button[aria-pressed=true]{border-color:var(--fg)}
+#smIn .warn{margin-top:10px;padding:10px;border:1px solid var(--danger);border-radius:10px;font-size:14px}
+#smIn .warn div{display:flex;gap:8px;margin-top:8px}
+#smIn .redb{background:var(--danger);border-color:var(--danger);color:#fff}
+#smIn .gap{height:10px}
+@media (max-width:820px){
+  #smBody{grid-template-columns:minmax(0,1fr)}
+  #smIn{position:absolute;left:0;right:0;bottom:0;max-height:55%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2}
+  #smIn.empty{display:none}
+  #sm .chip .lb{display:none}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -566,8 +600,8 @@ body.focus #focusExit{display:grid}
   <div id="toolopts" hidden></div>
   <div id="main">
     <div id="stage">
-      <div id="vpad"><div class="seg2" role="group" aria-label="View"><button data-vmode="3d" aria-pressed="true">3D</button><button data-vmode="2d" aria-pressed="false">2D</button></div>
-        <button id="vpWalk" aria-pressed="false"><svg class="i"><use href="#i-walk"/></svg>Walk</button><button id="vpMap" hidden title="Open the venue in Google Maps"><svg class="i"><use href="#i-pin"/></svg>Map</button></div>
+      <div id="vpad"><div class="seg2" role="group" aria-label="View"><button data-vmode="3d" aria-pressed="true">3D</button><button data-vmode="2d" aria-pressed="false">2D</button><button data-vmode="map" aria-pressed="false">Map</button></div>
+        <button id="vpWalk" aria-pressed="false"><svg class="i"><use href="#i-walk"/></svg>Walk</button><button id="vpMap" hidden title="Open the venue in Google Maps"><svg class="i"><use href="#i-pin"/></svg>Location</button></div>
       <div id="walkPad" role="group" aria-label="Walk controls"><div class="wgrid">
         <button data-w="f" aria-label="Walk forward"><svg class="i"><use href="#i-up"/></svg></button><button data-w="l" aria-label="Turn left"><svg class="i"><use href="#i-chev-l"/></svg></button>
         <button data-w="b" aria-label="Walk back"><svg class="i"><use href="#i-down"/></svg></button><button data-w="r" aria-label="Turn right"><svg class="i"><use href="#i-chev-r"/></svg></button></div>
@@ -587,6 +621,23 @@ body.focus #focusExit{display:grid}
       <div id="vpBody"><canvas id="vpCanvas"></canvas><div id="vpForm"></div></div>
       <div id="vpCap"></div>
       <input type="file" id="vpPhotoFile" accept="image/*" hidden>
+    </div>
+    <div id="sm" role="dialog" aria-label="Venue map">
+      <div class="smh"><button class="ibtn" id="smClose" aria-label="Close map"><svg class="i"><use href="#i-x"/></svg></button><b>Venue map</b>
+        <button class="chip" id="smUndo" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg><span class="lb">Undo</span></button><button class="chip" id="smRedo" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg><span class="lb">Redo</span></button>
+        <button class="chip" id="smPng" aria-label="Save picture"><svg class="i"><use href="#i-image"/></svg><span class="lb">Picture</span></button><button class="chip" id="smPdf"><svg class="i"><use href="#i-file"/></svg>A4 PDF</button>
+        <button class="btn main" id="smBuild" style="width:auto;height:44px;padding:0 16px"><svg class="i"><use href="#i-cube"/></svg>Build 3D</button></div>
+      <div class="smt" role="toolbar" aria-label="Add to the map">
+        <button class="chip" data-smadd="room"><svg class="i"><use href="#i-rect"/></svg>Room</button><button class="chip" data-smadd="area"><svg class="i"><use href="#i-poly"/></svg>Area</button>
+        <button class="chip" data-smadd="door"><svg class="i"><use href="#i-door"/></svg>Door</button><button class="chip" data-smadd="opening"><svg class="i"><use href="#i-line"/></svg>Opening</button>
+        <button class="chip" data-smadd="gate"><svg class="i"><use href="#i-walls"/></svg>Gate</button><button class="chip" data-smadd="table"><svg class="i"><use href="#i-circle"/></svg>Table</button>
+        <button class="chip" data-smadd="text"><svg class="i"><use href="#i-tag"/></svg>Label</button><span class="sep"></span>
+        <button class="chip" id="smPhoto"><svg class="i"><use href="#i-image"/></svg>Photo</button><button class="chip" id="smSizes" aria-pressed="true"><svg class="i"><use href="#i-dims"/></svg>Sizes</button></div>
+      <div id="smBody"><div id="smStage"><svg id="smSvg" xmlns="http://www.w3.org/2000/svg" aria-label="Venue map drawing"></svg>
+        <div id="smZoom"><button id="smZin" aria-label="Zoom in">+</button><button id="smZout" aria-label="Zoom out">−</button><button id="smFit" aria-label="Fit map" style="font-size:13px">Fit</button></div>
+        <div id="smEmpty"><b>Draw your venue</b>Tap Room to add the first hall, or Photo to trace over a satellite picture.</div></div>
+        <aside id="smIn" class="empty"></aside></div>
+      <input type="file" id="smPhotoFile" accept="image/*" hidden>
     </div>
     <div id="toast"><span id="tMsg">Saved</span><button id="tUndo" hidden>Undo</button></div>
     <div id="scrim"></div>
@@ -2088,7 +2139,7 @@ function snapshotDesign(){
     items:items.map(o=>serialize(o,true)),scenes:design.scenes,look:Object.assign({},look),venueBg:design.venueBg||null,compSeq,
     tagHidden:[...tagHidden],dims:showDims,axes:axesLines?axesLines.visible:true,
     photos:M.filter(m=>m.cat==='My photos').map(m=>({id:m.id,name:m.name,url:m.url,tile:m.tile})),
-    quote:design.quote||null,venue:design.venue||null,guests:design.guests||null,location:design.location||null,thumb:designThumb(),mirrorX:mirrorX||0,cam:planMode&&planPrev?{p:planPrev.p.toArray(),t:planPrev.t.toArray()}:{p:camera.position.toArray(),t:controls.target.toArray()}};
+    quote:design.quote||null,venue:design.venue||null,guests:design.guests||null,location:design.location||null,siteMap:design.siteMap||null,thumb:designThumb(),mirrorX:mirrorX||0,cam:planMode&&planPrev?{p:planPrev.p.toArray(),t:planPrev.t.toArray()}:{p:camera.position.toArray(),t:controls.target.toArray()}};
 }
 function clearScene(){
   cancelDraft(); tc.detach(); select(null); stopTour();
@@ -2102,7 +2153,7 @@ function loadDesign(d){ setTimeout(()=>{ try{ refreshGuestLabels(); syncMapBtn()
   tagHidden.clear(); (d.tagHidden||[]).forEach(t=>tagHidden.add(t));
   (d.items||[]).forEach(x=>{ try{ deserialize(x); }catch(e){ console.warn('Skipped an item that could not load',e); } });
   compSeq=Math.max(d.compSeq||3,3);
-  design={id:d.id,name:d.name||'Untitled setup',created:d.created||Date.now(),updated:d.updated||Date.now(),scenes:d.scenes||[],venueBg:d.venueBg||null,quote:d.quote||null,venue:d.venue||null,thumb:d.thumb||null,guests:d.guests||null,location:d.location||null}; try{ mirrorX=d.mirrorX||0; mirLast.clear(); }catch(e){}
+  design={id:d.id,name:d.name||'Untitled setup',created:d.created||Date.now(),updated:d.updated||Date.now(),scenes:d.scenes||[],venueBg:d.venueBg||null,quote:d.quote||null,venue:d.venue||null,thumb:d.thumb||null,guests:d.guests||null,location:d.location||null,siteMap:d.siteMap||null}; try{ if($('#sm').classList.contains('on')) closeSiteMap(); }catch(e){} try{ mirrorX=d.mirrorX||0; mirLast.clear(); }catch(e){}
   Object.assign(look,{grid:false},d.look||{}); showDims=d.dims!==false; if(axesLines) axesLines.visible=d.axes!==false;
   if(design.venueBg) loadVenueTex(design.venueBg); else venueTex=null;
   if(d.cam){ camera.position.fromArray(d.cam.p); controls.target.fromArray(d.cam.t); }
@@ -3823,7 +3874,7 @@ function openSkpHelp(){ toast('A .skp file can only be opened by SketchUp. In Sk
 
 $('#daeFile').addEventListener('change',e=>{ const f=e.target.files; if(f&&f.length) importSketchUp(f).catch(err=>bad('Could not open that file: '+err.message)); e.target.value=''; });
 /* ===================== Round 4: settings, quotation, stock, PDF, favourites ===================== */
-const APP_VER='v1.19';
+const APP_VER='v1.20';
 const SET={rates:{},stock:{},favs:[],recent:[],lib:null,_u:0};
 async function settingsLoad(){
   let v=await idbReq('readonly',st=>st.get('settings'));
@@ -5298,7 +5349,7 @@ function designThumb(){ try{ if(planMode||$('#vp').classList.contains('on')||!$(
     thumbCache={id:design.id,url:c.toDataURL('image/jpeg',.62),t:Date.now()}; design.thumb=thumbCache.url; return thumbCache.url; }catch(e){ return design.thumb||null; } }
 
 /* ready designs shipped with the app: added once to My designs on every device (phone, PC app, Mac, Android) */
-const SEED_DESIGNS=[{id:'d-hall-60x100',file:'designs/function-hall-60x100.json',ver:'2'},{id:'d-green-city',file:'designs/green-city-function-hall.json',ver:'7'}];
+const SEED_DESIGNS=[{id:'d-hall-60x100',file:'designs/function-hall-60x100.json',ver:'2'},{id:'d-green-city',file:'designs/green-city-function-hall.json',ver:'8'}];
 async function seedDesigns(){ for(const sd of SEED_DESIGNS){ const flag='decor3d.seed.'+sd.id; let had=null; try{ had=localStorage.getItem(flag); if(had===sd.ver){ if(!localStorage.getItem(flag+'.at')){ const ex0=await getDesign(sd.id); if(ex0) localStorage.setItem(flag+'.at',String(ex0.updated||Date.now())); } continue; } }catch(e){ continue; }
   try{ const ex=await getDesign(sd.id); if(!had&&ex){ localStorage.setItem(flag,sd.ver); continue; } if(had&&!ex){ localStorage.setItem(flag,sd.ver); continue; }
     const r=await fetch(sd.file,{cache:'no-cache'}); if(!r.ok) continue; const d=await r.json(); d.id=sd.id; d.updated=Date.now();
@@ -5456,8 +5507,8 @@ setSimple(simple,true);
 
 /* ===================== v1.11: 2D/3D switch, walk-through, drag from catalogue, guest seating chart ===================== */
 /* ---- 2D / 3D switch ---- */
-function syncViewPad(){ $$('#vpad [data-vmode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.vmode==='2d')===!!planMode))); }
-$$('#vpad [data-vmode]').forEach(b=>b.onclick=()=>{ if(walk) stopWalk(); const two=b.dataset.vmode==='2d'; if(two!==!!planMode) setPlanMode(two); syncViewPad(); buzz(6); });
+function syncViewPad(){ const mp=$('#sm')&&$('#sm').classList.contains('on'); $$('#vpad [data-vmode]').forEach(b=>b.setAttribute('aria-pressed',String(mp?b.dataset.vmode==='map':b.dataset.vmode!=='map'&&(b.dataset.vmode==='2d')===!!planMode))); }
+$$('#vpad [data-vmode]').forEach(b=>b.onclick=()=>{ if(walk) stopWalk(); if(b.dataset.vmode==='map'){ openSiteMap(); return; } if($('#sm').classList.contains('on')) closeSiteMap(); const two=b.dataset.vmode==='2d'; if(two!==!!planMode) setPlanMode(two); syncViewPad(); buzz(6); });
 function syncMapBtn(){ const b=$('#vpMap'); if(b) b.hidden=!(design&&design.location&&design.location.url); }
 $('#vpMap').onclick=()=>{ const l=design.location; if(l&&l.url){ window.open(l.url,'_blank','noopener'); buzz(6); } };
 $('#vpWalk').onclick=()=>{ walk?stopWalk():startWalk(); buzz(8); };
@@ -5555,6 +5606,259 @@ $('#gPrint').onclick=()=>{ const gd=guestData(); const units=seatUnits(); const 
   const html=`<!doctype html><meta charset="utf-8"><title>${esc(design.name)} – seating chart</title><style>body{font:14px system-ui,sans-serif;margin:24px;color:#222}h1{font-size:20px;margin:0 0 4px}p.s{color:#666;margin:0 0 16px}.g{columns:3 200px;column-gap:18px}.t{break-inside:avoid;border:1px solid #ddd;border-radius:10px;padding:8px 12px;margin:0 0 12px}.t h3{margin:0 0 4px;font-size:15px;color:#c2185b}.t small{color:#888;font-weight:400}ol{margin:0;padding-left:20px}</style><h1>${esc(design.name)} – seating chart</h1><p class="s">Lalitha Event Decors · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</p><div class="g">${rows}</div><script>setTimeout(()=>print(),300)<\/script>`;
   const w=window.open('','_blank'); if(!w){ bad('Allow pop-ups to print the chart.'); return; } w.document.write(html); w.document.close(); };
 $('#gClose').onclick=()=>{ closeSheets(); };
+
+
+/* ===== venue map (site plan, drawn in feet) ===== */
+const SM={m:null,sel:null,undo:[],redo:[],view:{x:-20,y:-20,w:290,h:280},del:false,mode:null,scaleA:null,scaleB:null,img:null,confirmBuild:false,delPhoto:false};
+const SM_COL=['#ffffff','#fbf6ea','#e6e6e6','#dfe7ee','#f3d9e3','#e0c4cf','#e9b9a6','#dcd5c3','#cfe6c4','#c2185b','#2e7dd7','#16181d'];
+const SM_KINDS=[['room','Room with walls'],['area','Open area (floor only)'],['stage','Stage'],['steps','Steps'],['gate','Gate'],['counter','Counter / hand wash']];
+const smEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const smFt=n=>{ const a=Math.abs(n), f=Math.floor(a+1e-6), i=Math.round((a-f)*12); return i===12?(f+1)+"'":f+"'"+(i?' '+i+'"':''); };
+const smSnap=v=>Math.round(v*2)/2;
+const smById=id=>SM.m.items.find(i=>i.id===id);
+const smSvg=$('#smSvg');
+function smArea(p){ let a=0; p.forEach((q,i)=>{ const r=p[(i+1)%p.length]; a+=q[0]*r[1]-r[0]*q[1]; }); return Math.abs(a/2); }
+function smKind(it){ if(it.t!=='rect') return it.t; if(it.k) return it.k; const n=(it.name||'').toLowerCase();
+  if(/gate/.test(n)) return 'gate'; if(/^steps?\b/.test(n)) return 'steps'; if(/^stage/.test(n)) return 'stage'; if(/hand ?wash|counter/.test(n)) return 'counter';
+  if(/ground|pathway|walkway|lobby|entry|parking|lawn|garden|road/.test(n)) return 'area'; return 'room'; }
+function smBox(it){ if(it.t==='rect') return {x:it.x,y:it.y,w:it.w,h:it.h}; if(it.t==='poly'){ const xs=it.pts.map(p=>p[0]), ys=it.pts.map(p=>p[1]), x=Math.min(...xs), y=Math.min(...ys); return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}; }
+  if(it.t==='door') return {x:Math.min(it.x1,it.x2),y:Math.min(it.y1,it.y2),w:Math.abs(it.x2-it.x1),h:Math.abs(it.y2-it.y1)}; const r=it.r||it.size||3; return {x:it.x-r,y:it.y-r,w:2*r,h:2*r}; }
+function smAll(){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; SM.m.items.forEach(it=>{ const b=smBox(it); x0=Math.min(x0,b.x); y0=Math.min(y0,b.y); x1=Math.max(x1,b.x+b.w); y1=Math.max(y1,b.y+b.h); });
+  const p=SM.m.photo; if(p){ x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x+p.w); y1=Math.max(y1,p.y+p.h); } return x0>x1?null:{x0,y0,x1,y1}; }
+function smCentre(it){ const b=smBox(it); return it.t==='poly'?[b.x+b.w*.42,b.y+b.h*.45]:[b.x+b.w/2,b.y+b.h/2]; }
+/* drawing: one function for the screen and for the PDF */
+function smDraw(sel,z,opt){ opt=opt||{}; const lw=Math.max(.15,1.6*z), hs=Math.max(1.2,9*z); let g='';
+  const p=SM.m.photo; if(p&&!opt.noPhoto) g+=`<image href="${p.url}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" opacity="${p.op??.6}" preserveAspectRatio="none" pointer-events="none"/>`;
+  if(opt.grid) g+=`<defs><pattern id="smg5" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#e7e3d8" stroke-width="${.6*z}"/></pattern></defs><rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#smg5)" pointer-events="none"/>`;
+  for(const it of SM.m.items){ const s=sel===it.id, st=s?'#c2185b':'#2a2c33', sw=s?lw*2:lw;
+    if(it.t==='rect'){ const k=smKind(it); g+=`<rect data-id="${it.id}" x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="${smEsc(it.fill||'#fff')}" stroke="${st}" stroke-width="${k==='room'?sw*1.6:sw}"${k==='area'?` stroke-dasharray="${2*lw},${1.2*lw}"`:''}/>`; }
+    else if(it.t==='poly') g+=`<polygon data-id="${it.id}" points="${it.pts.map(q=>q.join(',')).join(' ')}" fill="${smEsc(it.fill||'#fff')}" stroke="${st}" stroke-width="${sw}"/>`;
+    else if(it.t==='door'){ const col=it.kind==='gate'?'#2e7dd7':it.kind==='opening'?'#f6efe0':'#2e7dd7';
+      g+=`<line data-id="${it.id}" x1="${it.x1}" y1="${it.y1}" x2="${it.x2}" y2="${it.y2}" stroke="${col}" stroke-width="${it.kind==='gate'?2.6:1.8}"/>`;
+      if(it.kind==='opening') g+=`<line x1="${it.x1}" y1="${it.y1}" x2="${it.x2}" y2="${it.y2}" stroke="#0b6b3a" stroke-width="${lw*1.2}" stroke-dasharray="1.2,1" pointer-events="none"/>`;
+      if(s) g+=`<line x1="${it.x1}" y1="${it.y1}" x2="${it.x2}" y2="${it.y2}" stroke="#c2185b" stroke-width="${lw*1.5}" pointer-events="none"/>`;
+      if(!opt.print) g+=`<line data-id="${it.id}" x1="${it.x1}" y1="${it.y1}" x2="${it.x2}" y2="${it.y2}" stroke="transparent" stroke-width="${Math.max(3,18*z)}"/>`; }
+    else if(it.t==='table'){ g+=`<circle data-id="${it.id}" cx="${it.x}" cy="${it.y}" r="${it.r}" fill="#fff" stroke="${st}" stroke-width="${sw}"/>`; const n=it.seats||8; for(let k=0;k<n;k++){ const a=k/n*Math.PI*2; g+=`<circle cx="${it.x+Math.cos(a)*(it.r+1)}" cy="${it.y+Math.sin(a)*(it.r+1)}" r=".7" fill="#c2185b" pointer-events="none"/>`; } } }
+  for(const it of SM.m.items){
+    if(it.t==='text'){ g+=`<text data-id="${it.id}" x="${it.x}" y="${it.y}" font-size="${it.size}" font-family="Figtree,system-ui,sans-serif" font-weight="600" fill="${sel===it.id?'#c2185b':'#16181d'}" text-anchor="middle" paint-order="stroke" stroke="#fbfaf6" stroke-width="${it.size*.15}">${smEsc(it.name)}</text>`; continue; }
+    if(it.t==='door'){ if(sel!==it.id&&!(opt.print&&it.kind==='gate')) continue; const mx=(it.x1+it.x2)/2, my=(it.y1+it.y2)/2, vert=Math.abs(it.x2-it.x1)<Math.abs(it.y2-it.y1), fs=Math.min(3.2,Math.max(1.6,11*z));
+      g+=`<text x="${mx+(vert?2:0)}" y="${my+(vert?fs*.35:-1.4)}" font-size="${fs}" font-family="Figtree,system-ui,sans-serif" font-weight="600" fill="${it.kind==='door'?'#1f5fae':'#0b6b3a'}" text-anchor="${vert?'start':'middle'}" pointer-events="none" paint-order="stroke" stroke="#fbfaf6" stroke-width="${fs*.25}">${smEsc(it.name)}${opt.sizes!==false?' · '+smFt(Math.hypot(it.x2-it.x1,it.y2-it.y1)):''}</text>`; continue; }
+    if(it.t==='table') continue;
+    const b=smBox(it), [cx,cy]=smCentre(it), k=smKind(it);
+    if(k==='steps'&&opt.print&&Math.min(b.w,b.h)<6) continue;
+    if((k==='gate'||k==='counter')&&Math.min(b.w,b.h)<10){ { if(SM.m.items.some(t=>t.t==='text'&&Math.hypot(t.x-cx,t.y-cy)<Math.max(b.w,b.h)/2+40)) continue; const vert=b.h>b.w, fs=3.6;
+      g+=`<text x="${vert?b.x+b.w+1.5:cx}" y="${vert?cy+fs*.35:b.y-1.4}" font-size="${fs}" font-family="Figtree,system-ui,sans-serif" font-weight="700" fill="${k==='gate'?'#16181d':'#0b6b3a'}" text-anchor="${vert?'start':'middle'}" paint-order="stroke" stroke="#fbfaf6" stroke-width=".9" pointer-events="none">${smEsc(it.name)}</text>`; continue; } }
+    const rot=it.t==='rect'&&it.h>it.w*2, bw=rot?b.h:b.w, bh=rot?b.w:b.h, tr=rot?` transform="rotate(-90 ${cx} ${cy})"`:'';
+    const fs=Math.max(1.4,Math.min(bw/(Math.max(6,it.name.length)*.62),bh/3.2,6));
+    const dims=opt.sizes!==false&&fs>=4?(it.t==='poly'?'about '+Math.round(smArea(it.pts)).toLocaleString('en-IN')+' sq ft':smFt(it.w)+' × '+smFt(it.h)):'';
+    g+=`<text x="${cx}" y="${cy-(dims?fs*.1:-fs*.35)}"${tr} font-size="${fs}" font-family="Figtree,system-ui,sans-serif" font-weight="800" fill="${k==='gate'&&it.fill==='#2e7dd7'?'#fff':'#16181d'}" text-anchor="middle" pointer-events="none">${smEsc(it.name)}</text>`;
+    if(dims) g+=`<text x="${cx}" y="${cy+fs*1.05}"${tr} font-size="${fs*.75}" font-family="Figtree,system-ui,sans-serif" font-weight="600" fill="#5d6270" text-anchor="middle" pointer-events="none">${dims}</text>`; }
+  if(opt.print) return g;
+  const it=sel&&smById(sel), H=(x,y,h)=>`<circle data-h="${h}" cx="${x}" cy="${y}" r="${hs}" fill="#fff" stroke="#c2185b" stroke-width="${lw*1.6}"/>`;
+  if(it){ if(it.t==='rect') g+=H(it.x,it.y,'nw')+H(it.x+it.w,it.y,'ne')+H(it.x,it.y+it.h,'sw')+H(it.x+it.w,it.y+it.h,'se');
+    else if(it.t==='poly') it.pts.forEach((q,i)=>g+=H(q[0],q[1],'p'+i)); else if(it.t==='door') g+=H(it.x1,it.y1,'a')+H(it.x2,it.y2,'b'); else if(it.t==='table') g+=H(it.x+it.r,it.y,'r'); }
+  if(SM.mode==='scale'&&SM.scaleA){ const a=SM.scaleA, bb=SM.scaleB||a; g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${bb[0]}" y2="${bb[1]}" stroke="#c2185b" stroke-width="${lw*2}" stroke-dasharray="${3*lw},${2*lw}"/>`+H(a[0],a[1],'sa')+(SM.scaleB?H(bb[0],bb[1],'sb'):''); }
+  return g; }
+function smRender(){ const z=SM.view.w/(smSvg.clientWidth||800); smSvg.setAttribute('viewBox',`${SM.view.x} ${SM.view.y} ${SM.view.w} ${SM.view.h}`);
+  smSvg.innerHTML=smDraw(SM.sel,z,{grid:true,sizes:SM.m.sizes!==false}); $('#smEmpty').hidden=!!(SM.m.items.length||SM.m.photo);
+  $('#smUndo').disabled=!SM.undo.length; $('#smRedo').disabled=!SM.redo.length; $('#smSizes').setAttribute('aria-pressed',String(SM.m.sizes!==false)); }
+function smFit(){ const W=smSvg.clientWidth||800, H=smSvg.clientHeight||600, b=smAll()||{x0:0,y0:0,x1:100,y1:60};
+  const pad=12, w=b.x1-b.x0+pad*2, h=b.y1-b.y0+pad*2, k=Math.max(w/W,h/H); SM.view={w:W*k,h:H*k,x:b.x0-pad-(W*k-w)/2,y:b.y0-pad-(H*k-h)/2}; smRender(); }
+function smZoom(f,px,py){ const r=smSvg.getBoundingClientRect(); px=px??r.width/2; py=py??r.height/2; const ux=SM.view.x+px/r.width*SM.view.w, uy=SM.view.y+py/r.height*SM.view.h, nw=Math.min(4000,Math.max(10,SM.view.w*f)), k=nw/SM.view.w;
+  SM.view={x:ux-(ux-SM.view.x)*k,y:uy-(uy-SM.view.y)*k,w:nw,h:SM.view.h*k}; smRender(); }
+new ResizeObserver(()=>{ if(!$('#sm').classList.contains('on')) return; const r=smSvg.getBoundingClientRect(); if(!r.width) return; const k=SM.view.w/(SM.view._pw||r.width); SM.view.w=r.width*k; SM.view.h=r.height*k; SM.view._pw=r.width; smRender(); }).observe(smSvg);
+/* state */
+const smSnapS=()=>JSON.stringify({items:SM.m.items,photo:SM.m.photo||null});
+function smChange(fn){ SM.undo.push(smSnapS()); if(SM.undo.length>100) SM.undo.shift(); SM.redo=[]; fn(); SM.del=false; SM.delPhoto=false; smSaved(); smRender(); smInsp(); }
+function smRestore(s){ const o=JSON.parse(s); SM.m.items=o.items; SM.m.photo=o.photo; if(SM.sel&&!smById(SM.sel)) SM.sel=null; smSaved(); smRender(); smInsp(); }
+function smSaved(){ design.siteMap=SM.m; markDirty(); }
+$('#smUndo').onclick=()=>{ if(!SM.undo.length) return; SM.redo.push(smSnapS()); smRestore(SM.undo.pop()); buzz(10); };
+$('#smRedo').onclick=()=>{ if(!SM.redo.length) return; SM.undo.push(smSnapS()); smRestore(SM.redo.pop()); buzz(10); };
+function smMove(it,dx,dy){ if(it.t==='poly') it.pts=it.pts.map(p=>[p[0]+dx,p[1]+dy]); else if(it.t==='door'){ it.x1+=dx; it.x2+=dx; it.y1+=dy; it.y2+=dy; } else { it.x+=dx; it.y+=dy; } }
+/* inspector */
+function smInsp(){ const box=$('#smIn'), it=SM.sel&&smById(SM.sel);
+  if(SM.mode==='photo'||SM.mode==='scale') return smPhotoInsp();
+  if(SM.confirmBuild) return smBuildInsp();
+  box.classList.toggle('empty',!it);
+  if(!it){ const rooms=SM.m.items.filter(i=>i.t==='rect'&&smKind(i)==='room').reduce((a,i)=>a+i.w*i.h,0);
+    box.innerHTML=`<h3>Venue map</h3><p>Tap a room, door or label to change it. Add rooms, doors, gates and tables with the buttons above. Everything saves by itself.</p><p>Trace over a satellite picture with <b>Photo</b>. When the map is ready, tap <b>Build 3D</b> to make the walls, floors, doors and gates in 3D.</p>${rooms?`<p>Rooms: ${Math.round(rooms).toLocaleString('en-IN')} sq ft</p>`:''}`; return; }
+  const kind=it.t==='rect'?(SM_KINDS.find(k=>k[0]===smKind(it))||[0,'Room'])[1]:{poly:'Shaped area',door:it.kind==='gate'?'Gate':it.kind==='opening'?'Opening':'Door',table:'Round table',text:'Label'}[it.t];
+  const num=(id,lb,v)=>`<label>${lb}<input type="number" step="0.5" inputmode="decimal" id="${id}" value="${+(+v).toFixed(2)}"></label>`;
+  let h=`<h3>${smEsc(kind)}</h3><p>Drag it on the map, or type exact feet.</p><label>Name<input type="text" id="smName" value="${smEsc(it.name)}"></label><div class="gap"></div>`;
+  if(it.t==='rect') h+=`<label>Type<select id="smK">${SM_KINDS.map(k=>`<option value="${k[0]}" ${smKind(it)===k[0]?'selected':''}>${k[1]}</option>`).join('')}</select></label><div class="gap"></div><div class="row">${num('smW','Width (ft)',it.w)}${num('smH','Length (ft)',it.h)}</div><div class="row">${num('smX','From left (ft)',it.x)}${num('smY','From top (ft)',it.y)}</div>`;
+  if(it.t==='door') h+=`<div class="row">${num('smL','Width (ft)',Math.hypot(it.x2-it.x1,it.y2-it.y1))}<label>Type<select id="smDK"><option value="door">Door</option><option value="opening">Opening</option><option value="gate">Gate</option></select></label></div><div class="acts" style="margin-bottom:10px"><button class="chip" id="smRot">${ico('rotate')}Turn 90°</button></div>`;
+  if(it.t==='table') h+=`<div class="row">${num('smR','Table size (ft)',it.r*2)}${num('smS','Chairs',it.seats||8)}</div>`;
+  if(it.t==='text') h+=`<div class="row">${num('smT','Text size',it.size)}</div>`;
+  if(it.t==='poly') h+=`<p>Pull the dots to reshape. About ${Math.round(smArea(it.pts)).toLocaleString('en-IN')} sq ft.</p><div class="acts" style="margin-bottom:10px"><button class="chip" id="smAddPt">${ico('plus')}Add corner</button><button class="chip" id="smDelPt" ${it.pts.length<=3?'disabled':''}>${ico('minus')}Remove corner</button></div>`;
+  if(it.t==='rect'||it.t==='poly') h+=`<label>Colour</label><div class="smsw">${SM_COL.map(c=>`<button data-smc="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${it.fill===c}"></button>`).join('')}</div>`;
+  h+=`<div class="acts"><button class="chip" id="smDup">${ico('copy')}Copy</button><button class="chip" id="smBack">Send back</button><button class="chip" id="smFront">Bring front</button><button class="chip" id="smDel" style="color:var(--danger)">${ico('trash')}Delete</button></div>`;
+  if(SM.del) h+=`<div class="warn">Delete “${smEsc(it.name)}” from the map? You can undo afterwards.<div><button class="chip" id="smNo">Keep it</button><button class="chip redb" id="smYes">Yes, delete</button></div></div>`;
+  box.innerHTML=h; const on=(id,ev,fn)=>{ const e=$('#'+id); if(e) e.addEventListener(ev,fn); };
+  on('smName','change',e=>smChange(()=>it.name=e.target.value.trim()||it.name));
+  const nm=(id,fn)=>on(id,'change',e=>{ const v=parseFloat(e.target.value); if(isFinite(v)) smChange(()=>fn(v)); else smInsp(); });
+  nm('smW',v=>it.w=Math.max(1,v)); nm('smH',v=>it.h=Math.max(1,v)); nm('smX',v=>it.x=v); nm('smY',v=>it.y=v);
+  nm('smL',v=>{ const L=Math.hypot(it.x2-it.x1,it.y2-it.y1)||1, k=Math.max(1,v)/L, mx=(it.x1+it.x2)/2, my=(it.y1+it.y2)/2; it.x1=mx+(it.x1-mx)*k; it.y1=my+(it.y1-my)*k; it.x2=mx+(it.x2-mx)*k; it.y2=my+(it.y2-my)*k; });
+  nm('smR',v=>it.r=Math.max(1,v/2)); nm('smS',v=>it.seats=Math.max(0,Math.min(16,Math.round(v)))); nm('smT',v=>it.size=Math.max(1,v));
+  const k=$('#smK'); if(k) k.onchange=()=>smChange(()=>it.k=k.value);
+  const dk=$('#smDK'); if(dk){ dk.value=it.kind; dk.onchange=()=>smChange(()=>it.kind=dk.value); }
+  on('smRot','click',()=>smChange(()=>{ const mx=(it.x1+it.x2)/2, my=(it.y1+it.y2)/2, dx=(it.x2-it.x1)/2, dy=(it.y2-it.y1)/2; it.x1=mx+dy; it.y1=my-dx; it.x2=mx-dy; it.y2=my+dx; }));
+  on('smAddPt','click',()=>smChange(()=>{ let best=0,L=0; it.pts.forEach((p,i)=>{ const q=it.pts[(i+1)%it.pts.length], d=Math.hypot(q[0]-p[0],q[1]-p[1]); if(d>L){ L=d; best=i; } }); const p=it.pts[best], q=it.pts[(best+1)%it.pts.length]; it.pts.splice(best+1,0,[smSnap((p[0]+q[0])/2),smSnap((p[1]+q[1])/2)]); }));
+  on('smDelPt','click',()=>smChange(()=>{ if(it.pts.length>3) it.pts.pop(); }));
+  $$('#smIn [data-smc]').forEach(b=>b.onclick=()=>smChange(()=>it.fill=b.dataset.smc));
+  on('smDup','click',()=>smChange(()=>{ const c=JSON.parse(JSON.stringify(it)); c.id='m'+Date.now().toString(36); c.name=it.name+' copy'; smMove(c,6,6); SM.m.items.push(c); SM.sel=c.id; }));
+  on('smBack','click',()=>smChange(()=>{ SM.m.items.splice(SM.m.items.indexOf(it),1); SM.m.items.unshift(it); }));
+  on('smFront','click',()=>smChange(()=>{ SM.m.items.splice(SM.m.items.indexOf(it),1); SM.m.items.push(it); }));
+  on('smDel','click',()=>{ SM.del=true; buzz([30,40,30]); smInsp(); });
+  on('smNo','click',()=>{ SM.del=false; smInsp(); });
+  on('smYes','click',()=>{ const n=it.name; smChange(()=>{ SM.m.items.splice(SM.m.items.indexOf(it),1); SM.sel=null; }); toast(n+' deleted',()=>$('#smUndo').click()); }); }
+/* photo to trace over */
+function smPhotoInsp(){ const box=$('#smIn'), p=SM.m.photo; box.classList.remove('empty');
+  if(SM.mode==='scale'){ box.innerHTML=SM.scaleB?`<h3>Set the size</h3><p>How long is the pink line in real life?</p><div class="row"><label>Feet<input type="number" id="smScaleFt" inputmode="decimal" step="0.5" placeholder="e.g. 60"></label></div><div class="acts"><button class="chip" id="smScaleNo">Cancel</button><button class="btn main" id="smScaleOk" style="height:44px">Apply</button></div>`
+      :`<h3>Set the size</h3><p>${SM.scaleA?'Now tap the other end.':'Tap one end of something you know the length of — for example a wall of the hall.'}</p><div class="acts"><button class="chip" id="smScaleNo">Cancel</button></div>`;
+    $('#smScaleNo').onclick=()=>{ SM.mode='photo'; SM.scaleA=SM.scaleB=null; smRender(); smInsp(); };
+    const ok=$('#smScaleOk'); if(ok){ setTimeout(()=>$('#smScaleFt').focus(),50); ok.onclick=()=>{ const ft=parseFloat($('#smScaleFt').value), a=SM.scaleA, b=SM.scaleB, d=Math.hypot(b[0]-a[0],b[1]-a[1]); if(!(ft>0)||!(d>0)) return bad('Type the real length in feet.');
+      const f=ft/d; smChange(()=>{ const q=SM.m.photo; q.x=a[0]+(q.x-a[0])*f; q.y=a[1]+(q.y-a[1])*f; q.w*=f; q.h*=f; q.scaled=true; }); SM.mode='photo'; SM.scaleA=SM.scaleB=null; smFit(); smInsp(); toast('Photo size set'); buzz([10,40,10]); }; }
+    return; }
+  box.innerHTML=`<h3>Photo to trace over</h3><p>Take a screenshot of the venue in Google Maps (satellite view), add it here, set its size, then draw the rooms on top.</p>
+    <div class="acts"><button class="chip" id="smPhAdd">${ico('image')}${p?'Change photo':'Add photo'}</button>${p?`<button class="chip" id="smPhScale">${ico('measure')}Set size</button><button class="chip" id="smPhMove" aria-pressed="${!!SM.photoMove}">${ico('move')}${SM.photoMove?'Moving photo':'Move photo'}</button><button class="chip" id="smPhDel" style="color:var(--danger)">${ico('trash')}Remove</button>`:''}</div>
+    ${p?`<div class="gap"></div><label>See-through<input type="range" id="smPhOp" min="0.15" max="1" step="0.05" value="${p.op??.6}"></label>`:''}
+    ${SM.delPhoto?`<div class="warn">Remove the photo from this map? Your rooms stay.<div><button class="chip" id="smPhNo">Keep it</button><button class="chip redb" id="smPhYes">Yes, remove</button></div></div>`:''}
+    <div class="gap"></div><button class="btn main" id="smPhDone" style="height:44px">Done</button>`;
+  $('#smPhAdd').onclick=()=>$('#smPhotoFile').click(); $('#smPhDone').onclick=()=>{ SM.mode=null; SM.photoMove=false; smInsp(); };
+  const sc=$('#smPhScale'); if(sc) sc.onclick=()=>{ SM.mode='scale'; SM.scaleA=SM.scaleB=null; SM.photoMove=false; smInsp(); buzz(6); };
+  const mv=$('#smPhMove'); if(mv) mv.onclick=()=>{ SM.photoMove=!SM.photoMove; SM.sel=null; smRender(); smInsp(); };
+  const op=$('#smPhOp'); if(op){ op.oninput=()=>{ SM.m.photo.op=+op.value; smRender(); }; op.onchange=()=>smSaved(); }
+  const dl=$('#smPhDel'); if(dl) dl.onclick=()=>{ SM.delPhoto=true; buzz([30,40,30]); smInsp(); };
+  const n=$('#smPhNo'); if(n) n.onclick=()=>{ SM.delPhoto=false; smInsp(); };
+  const y=$('#smPhYes'); if(y) y.onclick=()=>{ smChange(()=>SM.m.photo=null); SM.photoMove=false; SM.mode='photo'; smInsp(); toast('Photo removed',()=>$('#smUndo').click()); }; }
+$('#smPhotoFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ const im=new Image(); im.onload=async()=>{ const url=await imgToURL(im,1600); const b=smAll(), W=b?Math.max(60,b.x1-b.x0):200, H=W*im.height/im.width;
+    smChange(()=>SM.m.photo={url,x:b?b.x0:0,y:b?b.y0:0,w:W,h:H,op:.6}); SM.mode='scale'; SM.scaleA=SM.scaleB=null; smFit(); smInsp(); toast('Photo added. Now set its size.'); buzz([10,40,10]); }; im.src=r.result; }; r.readAsDataURL(f); };
+/* pointer: select, drag, resize, pan, pinch */
+const smPts=new Map(); let smDrag=null, smPinch=null;
+const smU=e=>{ const r=smSvg.getBoundingClientRect(); return [SM.view.x+(e.clientX-r.left)/r.width*SM.view.w, SM.view.y+(e.clientY-r.top)/r.height*SM.view.h]; };
+smSvg.addEventListener('pointerdown',e=>{ smSvg.setPointerCapture(e.pointerId); smPts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(smPts.size===2){ smDrag=null; const [a,b]=[...smPts.values()]; smPinch={d:Math.hypot(a.x-b.x,a.y-b.y),v:{...SM.view}}; return; }
+  const [ux,uy]=smU(e), h=e.target.dataset.h, id=e.target.dataset.id;
+  if(SM.mode==='scale'){ smDrag={mode:'pan',cx:e.clientX,cy:e.clientY,v:{...SM.view},moved:false,tap:[smSnap(ux*2)/2,smSnap(uy*2)/2]}; return; }
+  if(SM.photoMove&&SM.m.photo){ smDrag={mode:'photo',ox:ux,oy:uy,px:SM.m.photo.x,py:SM.m.photo.y,start:smSnapS(),moved:false}; return; }
+  if(h&&SM.sel){ smDrag={mode:'h',h,start:smSnapS(),moved:false}; return; }
+  if(id){ const ch=SM.sel!==id; SM.sel=id; SM.del=false; SM.confirmBuild=false; if(ch){ smRender(); smInsp(); buzz(6); } smDrag={mode:'move',ox:ux,oy:uy,acc:[0,0],start:smSnapS(),moved:false,cx:e.clientX,cy:e.clientY}; return; }
+  smDrag={mode:'pan',cx:e.clientX,cy:e.clientY,v:{...SM.view},moved:false}; });
+smSvg.addEventListener('pointermove',e=>{ if(!smPts.has(e.pointerId)) return; smPts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(smPinch&&smPts.size===2){ const [a,b]=[...smPts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), r=smSvg.getBoundingClientRect(); SM.view={...smPinch.v}; smZoom(smPinch.d/Math.max(20,d),(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top); return; }
+  if(!smDrag) return; const r=smSvg.getBoundingClientRect();
+  if(smDrag.mode==='pan'){ if(Math.abs(e.clientX-smDrag.cx)+Math.abs(e.clientY-smDrag.cy)>5) smDrag.moved=true; if(!smDrag.moved) return; SM.view={...smDrag.v,x:smDrag.v.x-(e.clientX-smDrag.cx)/r.width*smDrag.v.w,y:smDrag.v.y-(e.clientY-smDrag.cy)/r.height*smDrag.v.h}; smRender(); return; }
+  const [ux,uy]=smU(e);
+  if(smDrag.mode==='photo'){ smDrag.moved=true; SM.m.photo.x=smDrag.px+(ux-smDrag.ox); SM.m.photo.y=smDrag.py+(uy-smDrag.oy); smRender(); return; }
+  const it=smById(SM.sel); if(!it) return;
+  if(smDrag.mode==='move'){ if(!smDrag.moved&&Math.abs(e.clientX-smDrag.cx)+Math.abs(e.clientY-smDrag.cy)<6) return; smDrag.moved=true; const dx=smSnap(ux-smDrag.ox)-smDrag.acc[0], dy=smSnap(uy-smDrag.oy)-smDrag.acc[1]; if(dx||dy){ smMove(it,dx,dy); smDrag.acc[0]+=dx; smDrag.acc[1]+=dy; smRender(); } return; }
+  smDrag.moved=true; const sx=smSnap(ux), sy=smSnap(uy), h=smDrag.h;
+  if(it.t==='rect'){ let x0=it.x,y0=it.y,x1=it.x+it.w,y1=it.y+it.h; if(h.includes('w')) x0=Math.min(sx,x1-1); if(h.includes('e')) x1=Math.max(sx,x0+1); if(h.includes('n')) y0=Math.min(sy,y1-1); if(h.includes('s')) y1=Math.max(sy,y0+1); it.x=x0; it.y=y0; it.w=x1-x0; it.h=y1-y0; }
+  else if(it.t==='poly') it.pts[+h.slice(1)]=[sx,sy]; else if(it.t==='door'){ if(h==='a'){ it.x1=sx; it.y1=sy; } else { it.x2=sx; it.y2=sy; } } else if(it.t==='table') it.r=Math.max(1,smSnap(Math.hypot(ux-it.x,uy-it.y)));
+  smRender(); });
+const smUp=e=>{ smPts.delete(e.pointerId); if(smPts.size<2) smPinch=null; const d=smDrag; smDrag=null; if(!d) return;
+  if(d.mode==='pan'&&!d.moved&&SM.mode==='scale'){ if(!SM.scaleA) SM.scaleA=d.tap; else SM.scaleB=d.tap; buzz(8); smRender(); smInsp(); return; }
+  if((d.mode==='move'||d.mode==='h'||d.mode==='photo')&&d.moved){ SM.undo.push(d.start); SM.redo=[]; smSaved(); smRender(); smInsp(); return; }
+  if(d.mode==='pan'&&!d.moved&&(SM.sel||SM.confirmBuild)){ SM.sel=null; SM.del=false; SM.confirmBuild=false; smRender(); smInsp(); } };
+smSvg.addEventListener('pointerup',smUp); smSvg.addEventListener('pointercancel',smUp);
+smSvg.addEventListener('wheel',e=>{ e.preventDefault(); const r=smSvg.getBoundingClientRect(); smZoom(Math.exp(e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top); },{passive:false});
+$('#smZin').onclick=()=>smZoom(.8); $('#smZout').onclick=()=>smZoom(1.25); $('#smFit').onclick=smFit;
+$('#smSizes').onclick=()=>{ SM.m.sizes=SM.m.sizes===false; smSaved(); smRender(); buzz(6); };
+$('#smPhoto').onclick=()=>{ SM.mode='photo'; SM.sel=null; SM.confirmBuild=false; smRender(); smInsp(); buzz(6); };
+/* add */
+$$('#sm [data-smadd]').forEach(b=>b.onclick=()=>{ SM.mode=null; SM.photoMove=false; SM.confirmBuild=false; const k=b.dataset.smadd, cx=smSnap(SM.view.x+SM.view.w/2), cy=smSnap(SM.view.y+SM.view.h/2), id='m'+Date.now().toString(36);
+  smChange(()=>{ let it;
+    if(k==='room') it={id,t:'rect',k:'room',name:'Room',fill:'#ffffff',x:cx-15,y:cy-10,w:30,h:20};
+    if(k==='area') it={id,t:'poly',name:'Open area',fill:'#cfe6c4',pts:[[cx-20,cy-12],[cx+20,cy-12],[cx+20,cy+12],[cx-20,cy+12]]};
+    if(k==='door') it={id,t:'door',name:'Door',kind:'door',x1:cx-3,y1:cy,x2:cx+3,y2:cy};
+    if(k==='opening') it={id,t:'door',name:'Opening',kind:'opening',x1:cx-5,y1:cy,x2:cx+5,y2:cy};
+    if(k==='gate') it={id,t:'rect',k:'gate',name:'Gate',fill:'#2e7dd7',x:cx-10,y:cy-2,w:20,h:4};
+    if(k==='table') it={id,t:'table',name:'Round table',x:cx,y:cy,r:2.5,seats:8};
+    if(k==='text') it={id,t:'text',name:'Label',x:cx,y:cy,size:4};
+    SM.m.items.push(it); SM.sel=id; }); buzz(8); });
+/* open / close */
+function openSiteMap(){ if(walk) stopWalk(); closeSheets(); closeMenus(); if(!design.siteMap) design.siteMap={v:1,items:[],sizes:true};
+  SM.m=design.siteMap; SM.sel=null; SM.undo=[]; SM.redo=[]; SM.del=false; SM.mode=null; SM.photoMove=false; SM.confirmBuild=false; SM.view._pw=0;
+  $('#sm').classList.add('on'); syncViewPad(); requestAnimationFrame(()=>{ smFit(); smInsp(); }); buzz(8); }
+function closeSiteMap(){ $('#sm').classList.remove('on'); syncViewPad(); }
+$('#smClose').onclick=()=>{ closeSiteMap(); buzz(6); };
+window.addEventListener('keydown',e=>{ if(!$('#sm').classList.contains('on')||/input|select|textarea/i.test(e.target.tagName)) return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){ e.preventDefault(); e.stopPropagation(); $(e.shiftKey?'#smRedo':'#smUndo').click(); return; }
+  const it=SM.sel&&smById(SM.sel); if(it&&e.key.startsWith('Arrow')){ e.preventDefault(); e.stopPropagation(); const s=e.shiftKey?5:.5; smChange(()=>smMove(it,e.key==='ArrowLeft'?-s:e.key==='ArrowRight'?s:0,e.key==='ArrowUp'?-s:e.key==='ArrowDown'?s:0)); }
+  if(e.key==='Escape'){ e.stopPropagation(); SM.sel=null; SM.del=false; SM.mode=null; smRender(); smInsp(); } },true);
+/* build 3D from the map */
+$('#smBuild').onclick=()=>{ if(!SM.m.items.some(i=>i.t==='rect'||i.t==='poly')) return bad('Add some rooms first.'); SM.sel=null; SM.mode=null; SM.confirmBuild=true; smRender(); smInsp(); buzz(8); };
+function smBuildInsp(){ const box=$('#smIn'); box.classList.remove('empty'); const n=items.filter(o=>o.userData.fromMap||o.userData.tag==='Venue').length;
+  box.innerHTML=`<h3>Build 3D from this map</h3><p>Rooms get walls with your doors and openings. Open areas get floors. Stages, steps, gates, counters and tables are added too.</p>${n?`<p>This replaces the ${n} hall walls, floors and gates now in 3D. Your decor stays. You can undo.</p>`:''}
+    <label>Wall height (ft)<input type="number" id="smWallH" inputmode="decimal" step="0.5" value="${SM.m.wallH||12}"></label><div class="gap"></div>
+    <div class="acts"><button class="chip" id="smBNo">Cancel</button><button class="btn main" id="smBYes" style="height:44px">Build 3D</button></div>`;
+  $('#smBNo').onclick=()=>{ SM.confirmBuild=false; smInsp(); };
+  $('#smBYes').onclick=()=>{ const h=parseFloat($('#smWallH').value); SM.m.wallH=h>3&&h<60?h:12; SM.confirmBuild=false; smBuild3D(); }; }
+function smBuild3D(){ const m=SM.m, H=m.wallH||12;
+  if(!m.origin){ const b=smAll(); m.origin=[Math.round((b.x0+b.x1)/2),Math.round((b.y0+b.y1)/2)]; }
+  const O=m.origin, X=x=>x-O[0], Z=y=>y-O[1], made=[], col=f=>parseInt(String(f||'#eeeae4').slice(1),16)||0xeeeae4;
+  const tagIt=o=>{ o.userData.fromMap=true; o.userData.tag='Venue'; made.push(o); return o; };
+  const old=items.filter(o=>o.userData.fromMap||o.userData.tag==='Venue'); old.forEach(removeItem);
+  const P=(type,p,x,z,ry,name)=>{ const o=makeParam(type,p); o.position.set(x,0,z); o.rotation.y=ry||0; o.userData.name=name; return tagIt(o); };
+  let lift=0; const rooms=[], cuts=[], doors=[], stages=[];
+  m.items.forEach(it=>{ const k=smKind(it);
+    if(it.t==='poly'){ const cx=it.pts.reduce((a,p)=>a+p[0],0)/it.pts.length, cz=it.pts.reduce((a,p)=>a+p[1],0)/it.pts.length;
+      const o=makeSolid(it.pts.map(p=>[p[0]-cx,p[1]-cz]),.08,col(it.fill),it.name,'floor'); o.position.set(X(cx),lift+=.004,Z(cz)); tagIt(o); return; }
+    if(it.t==='table'){ P('fur-round-table-5-8-chairs',{},X(it.x),Z(it.y),0,it.name); return; }
+    if(it.t==='door'){ (it.kind==='opening'?cuts:doors).push(it); if(it.kind==='gate'){ const L=Math.hypot(it.x2-it.x1,it.y2-it.y1); P('ent-jasmine-string-gate',{w:Math.max(4,L),h:12,d:2,style:'gate',finish:'gold',deco:'none',sign:'yes',text:(it.name||'Gate').slice(0,16)},X((it.x1+it.x2)/2),Z((it.y1+it.y2)/2),Math.abs(it.x2-it.x1)<Math.abs(it.y2-it.y1)?PI/2:-Math.atan2(it.y2-it.y1,it.x2-it.x1),it.name); } return; }
+    if(it.t!=='rect') return; const cx=X(it.x+it.w/2), cz=Z(it.y+it.h/2), vert=it.h>it.w;
+    if(k==='room'||k==='area'){ const o=venueFloor(it.name+' '+smFt(it.w)+' × '+smFt(it.h),it.w,it.h,col(it.fill),k==='room'&&/^#(fff|ffffff|fbf6ea)$/i.test(it.fill||'')?'fl-marble':null); o.position.set(cx,lift+=.004,cz); tagIt(o); if(k==='room') rooms.push(it); return; }
+    if(k==='stage'){ stages.push(it); P('stg-drape-skirt-stage',{w:it.w-.6,d:it.h-.4,h:3,shape:'rect',skirt:'white',top:'green',edge:'none',steps:'none'},cx,cz,0,it.name+' '+smFt(it.w)+' × '+smFt(it.h)); return; }
+    if(k==='steps'){ P('steps',{w:Math.max(it.w,it.h),n:4,r:.75,t:1},cx,cz,vert?PI/2:0,it.name); return; }
+    if(k==='gate'){ P('ent-jasmine-string-gate',{w:Math.max(it.w,it.h),h:12,d:2,style:'gate',finish:'gold',deco:'none',sign:'yes',text:(it.name.split(/[·-]/)[0]||'Gate').trim().slice(0,16)},cx,cz,vert?PI/2:0,it.name); return; }
+    if(k==='counter'){ P('buffetcounter',{w:Math.max(it.w,it.h),d:Math.min(it.w,it.h),h:3},cx,cz,vert?PI/2:0,it.name); return; } });
+  /* walls: the outline of every room, shared edges built once, openings cut out, doors set in */
+  const lines=new Map(), key=(o,c)=>o+':'+Math.round(c*4)/4;
+  const addSeg=(o,c,a,b)=>{ const k=key(o,c); if(!lines.has(k)) lines.set(k,{o,c,iv:[]}); lines.get(k).iv.push([Math.min(a,b),Math.max(a,b)]); };
+  const edges=r=>[['h',r.y,r.x,r.x+r.w],['h',r.y+r.h,r.x,r.x+r.w],['v',r.x,r.y,r.y+r.h],['v',r.x+r.w,r.y,r.y+r.h]];
+  rooms.forEach(r=>edges(r).forEach(e=>addSeg(...e)));
+  /* a stage outside every room gets its own walls, but stays open to the hall it faces */
+  stages.forEach(st=>{ if(rooms.some(r=>st.x>=r.x-.3&&st.y>=r.y-.3&&st.x+st.w<=r.x+r.w+.3&&st.y+st.h<=r.y+r.h+.3)) return;
+    edges(st).forEach(e=>{ addSeg(...e); rooms.forEach(r=>{ if(r.x>=st.x-.3&&r.y>=st.y-.3&&r.x+r.w<=st.x+st.w+.3&&r.y+r.h<=st.y+st.h+.3) return; edges(r).forEach(f=>{ if(f[0]!==e[0]||Math.abs(f[1]-e[1])>.3) return; const a=Math.max(e[2],f[2]), b=Math.min(e[3],f[3]); if(b-a>.5) cuts.push({o:e[0],c:e[1],a,b}); }); }); }); });
+  const onLine=(d,L)=>{ if(d.o) return d.o===L.o&&Math.abs(d.c-L.c)<.3?[d.a,d.b]:null; const h=Math.abs(d.y2-d.y1)<.3, v=Math.abs(d.x2-d.x1)<.3; if(L.o==='h'&&h&&Math.abs((d.y1+d.y2)/2-L.c)<.8) return [Math.min(d.x1,d.x2),Math.max(d.x1,d.x2)]; if(L.o==='v'&&v&&Math.abs((d.x1+d.x2)/2-L.c)<.8) return [Math.min(d.y1,d.y2),Math.max(d.y1,d.y2)]; return null; };
+  let nw=0; lines.forEach(L=>{ L.iv.sort((a,b)=>a[0]-b[0]); const u=[]; L.iv.forEach(s=>{ const l=u[u.length-1]; if(l&&s[0]<=l[1]+.3) l[1]=Math.max(l[1],s[1]); else u.push(s.slice()); });
+    let segs=u; cuts.forEach(d=>{ const c=onLine(d,L); if(!c) return; const n=[]; segs.forEach(s=>{ if(c[1]<=s[0]||c[0]>=s[1]){ n.push(s); return; } if(c[0]-s[0]>.4) n.push([s[0],c[0]]); if(s[1]-c[1]>.4) n.push([c[1],s[1]]); }); segs=n; });
+    segs.forEach(s=>{ const mid=(s[0]+s[1])/2, len=s[1]-s[0], ops=[];
+      doors.forEach(d=>{ if(d.kind==='gate') return; const c=onLine(d,L); if(!c) return; const dc=(c[0]+c[1])/2; if(dc<s[0]||dc>s[1]) return; const w=Math.min(c[1]-c[0],len-.6); if(w<1) return; ops.push({k:w>=6?'ddoor':'door',x:+(dc-mid).toFixed(2),w:+w.toFixed(2),h:Math.min(8,H-1),sill:0}); });
+      const a=L.o==='h'?[X(s[0]),Z(L.c)]:[X(L.c),Z(s[0])], b=L.o==='h'?[X(s[1]),Z(L.c)]:[X(L.c),Z(s[1])];
+      tagIt(makeWallItem(a,b,{h:H,t:.5,col:0xf3e9e2,ops,name:ops.length?'Wall with door':'Wall'})); nw++; }); });
+  made.forEach(o=>{ o.userData.locked=!!SET.lockHall; });
+  undoS.push({undo(){ made.forEach(removeItem); old.forEach(restoreItem); },redo(){ old.forEach(removeItem); made.forEach(restoreItem); }}); redoS.length=0; syncHist(); markDirty(); applyLook&&applyLook(); select(null);
+  closeSiteMap(); if(planMode) setPlanMode(false,true);
+  const b=new THREE.Box3(); made.forEach(o=>b.expandByObject(o)); if(!b.isEmpty()){ const c=new THREE.Vector3(), s=new THREE.Vector3(); b.getCenter(c); b.getSize(s); const R=Math.max(s.x,s.z);
+    controls.maxDistance=Math.max(controls.maxDistance,R*3); controls.target.set(c.x,0,c.z); camera.position.set(c.x,R*.9,c.z+R*1.05); controls.update(); }
+  toast(`Built in 3D: ${nw} walls, ${made.length-nw} floors and items`,()=>$('#undo').click()); buzz([10,40,10]); syncViewPad(); }
+/* A4 PDF and picture */
+async function smSheet(){ const b=smAll(); if(!b) { bad('The map is empty.'); return null; }
+  const pad=8, top=b.y0-pad-(SM.m.items.some(i=>i.t==='text'&&i.y<b.y0+6)?6:0), vb=[b.x0-pad,top,b.x1-b.x0+pad*2,b.y1-top+pad], W=1240, Hh=1754;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]*10}" height="${vb[3]*10}"><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="#ffffff"/>${smDraw(null,.12,{print:true,noPhoto:true,sizes:SM.m.sizes!==false})}</svg>`;
+  const im=new Image(); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); await im.decode();
+  const c=document.createElement('canvas'); c.width=W; c.height=Hh; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,Hh);
+  const M=70; x.fillStyle='#16181d'; x.font='800 46px Figtree, system-ui, sans-serif'; x.fillText(design.name||'Venue map',M,M+40);
+  x.fillStyle='#6f6670'; x.font='500 20px Figtree, system-ui, sans-serif'; x.fillText(((design.location&&design.location.name)||'Venue map')+' · sizes in feet',M,M+76);
+  x.textAlign='right'; x.fillStyle='#c2185b'; x.font='700 24px Figtree, system-ui, sans-serif'; x.fillText('Lalitha Event Decors',W-M,M+40); x.fillStyle='#6f6670'; x.font='500 19px Figtree, system-ui, sans-serif'; x.fillText('8686612186',W-M,M+70); x.textAlign='left';
+  x.fillStyle='#c2185b'; x.fillRect(M,M+96,W-2*M,3);
+  const top0=M+125, bot=Hh-M-150, aw=W-2*M, ah=bot-top0, k=Math.min(aw/vb[2],ah/vb[3]), pw=vb[2]*k, ph=vb[3]*k; x.drawImage(im,M+(aw-pw)/2,top0+(ah-ph)/2,pw,ph);
+  x.fillStyle='#e6e0e4'; x.fillRect(M,Hh-M-120,W-2*M,2); let lx=M, ly=Hh-M-60; x.font='500 20px Figtree, system-ui, sans-serif';
+  const key=(draw,t)=>{ draw(lx,ly); x.fillStyle='#231c24'; x.fillText(t,lx+58,ly+7); lx+=58+x.measureText(t).width+34; };
+  key((a,y)=>{ x.fillStyle='#2e7dd7'; x.fillRect(a,y-4,44,8); },'Door'); key((a,y)=>{ x.fillStyle='#0b6b3a'; for(let i=0;i<44;i+=6) x.fillRect(a+i,y-3,3,6); },'Open (no door)'); key((a,y)=>{ x.fillStyle='#2e7dd7'; x.fillRect(a,y-10,44,20); },'Gate');
+  x.fillStyle='#6f6670'; x.fillText('Sizes are approximate',lx,ly+7);
+  const url=design.location&&design.location.url; if(url){ try{ await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'); const q=qrcode(0,'M'); q.addData(url.length>300?('https://maps.google.com/?q='+design.location.lat+','+design.location.lng):url); q.make(); const n=q.getModuleCount(), S=110, cs=S/(n+2), qx=W-M-S-130, qy=Hh-M-110;
+      x.fillStyle='#fff'; x.fillRect(qx,qy,S,S); x.fillStyle='#000'; for(let r=0;r<n;r++) for(let cc=0;cc<n;cc++) if(q.isDark(r,cc)) x.fillRect(qx+(cc+1)*cs,qy+(r+1)*cs,Math.ceil(cs),Math.ceil(cs));
+      x.fillStyle='#6f6670'; x.font='500 18px Figtree, system-ui, sans-serif'; x.fillText('Scan for',qx+S+14,qy+48); x.fillText('Google Maps',qx+S+14,qy+72); }catch(e){} }
+  return c; }
+async function smExport(kind){ toast('Making the '+(kind==='pdf'?'PDF':'picture')+'…'); let c; try{ c=await smSheet(); }catch(e){ return bad('Could not draw the map. Please try again.'); } if(!c) return;
+  if(kind==='png'){ const b=await new Promise(r=>c.toBlob(r,'image/png')); await saveBlob(b,safeName()+' - venue map.png'); toast('Map picture saved'); buzz([10,40,10]); return; }
+  try{ await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); }catch(e){ return bad('Could not load the PDF maker. Check the internet and try again.'); }
+  const {jsPDF}=window.jspdf, doc=new jsPDF({unit:'pt',format:'a4',compress:true}); doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,595.28,841.89);
+  await saveBlob(doc.output('blob'),safeName()+' - venue map A4.pdf'); toast('A4 PDF saved'); buzz([10,40,10]); }
+$('#smPdf').onclick=()=>smExport('pdf'); $('#smPng').onclick=()=>smExport('png');
 
 /* ===== loop ===== */
 function resize(){const r=$('#stage').getBoundingClientRect(); renderer.setSize(r.width,r.height,false); if(typeof composer!=='undefined'&&composer){ composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(r.width,r.height); } camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); fitVenue();}
