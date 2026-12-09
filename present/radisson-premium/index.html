@@ -54,6 +54,7 @@ h1{font-size:clamp(26px,4.2vw,40px);margin-top:4px}
     <button role="tab" id="t-haldi" data-s="haldi">Haldi</button>
     <button role="tab" id="t-sangeet" data-s="sangeet">Sangeet</button>
     <button role="tab" id="t-wedding" data-s="wedding">Wedding</button>
+    <button role="tab" id="t-lunch" data-s="lunch">Lunch</button>
   </div>
 </header>
 <style>
@@ -109,6 +110,10 @@ const DATA={
   cam:[60,30,46],tgt:[10,8,0],
   facts:[['Venue','Krishna + Gosthani halls'],['Guests','300'],['Stage','40 × 16 × 2 ft, facing east'],['Dance floor','16 × 16 ft'],['LED wall','12 × 8 ft'],['Tables','20 round tables'],['Theme','Black and gold, wood, white']],
   items:['40 ft black backdrop with glowing gold arch frames, as per the reference','7 crystal chandeliers inside the arches','Flower bed along the stage front: white, blush and lavender with tall candles','Floral column beside the centre arch and couple sofa on stage','Polished wood-look stage, 40 × 16 × 2 ft','Black and white dance floor, 16 × 16 ft','LED wall, 12 × 8 ft, beside the stage','Lighting truss with RGB lights, blinders and DJ console','Entrance: gold arches with white flowers, chandelier, welcome board and lanterns','20 round tables with chairs for 300 guests (provided by Radisson)']},
+ lunch:{t:'Lunch at the dining area',s:'Wed 24 Feb 2027, after the wedding · Radisson Blu Vizag',bg:0xece3d4,
+  cam:[72,22,40],tgt:[40,7,0],
+  facts:[['Venue','Dining area'],['When','After the wedding'],['Centrepiece','Over the buffet counter'],['Canopy','About 13 ft high, 4 green pillars'],['Flowers','White, pink and peach with greenery']],
+  items:['Centrepiece canopy over the buffet counter, as per the reference photo','4 green-wrapped pillars with a green beam frame on top','White, pink and peach flower cascades on the pillars and the top corners','Hanging plants in pots from the canopy beams','Flower bunches at the base of each pillar with warm lights','Buffet counter, chafing dishes and guest tables are shown only for the layout (provided by Radisson)']},
  wedding:{t:'Wedding across all 3 halls',s:'Wed 24 Feb 2027, muhurtham 10:17 AM · Radisson Blu Vizag',bg:0xece3d4,
   cam:[66,26,48],tgt:[12,10,0],
   facts:[['Venue','Godavari + Krishna + Gosthani'],['Guests','500 to 600'],['Stage','56 × 24 × 3 ft, facing east'],['Mandap','About 54 ft (8 + 38 + 8)'],['LED wall','12 × 8 ft'],['Seating','400 chairs + 10 round tables + VVIP sofas'],['Flowers','Pink, white and green']],
@@ -347,7 +352,33 @@ function wedding(){lights(0xfff8ec,0x8a7a66,.8,.7);
  label('Stage 56 × 24 × 3 ft',24,4.6,-14);label('Steps 8 ft',27,3.6,24);label('LED wall 12 × 8 ft',34,14.5,-23.5);label('VVIP gallery',38,5.5,14);
  label('VVIP entrance',36,13,D/2+1);label('Red carpet aisle',120,1.5,0);label('400 chairs',84,4,15);label('10 round tables',140,6,16);label('Hall entrance arch',L-2,17,0);label('Car-drop arch',L+28,17,0);label('Photo booth (lobby)',125,10,D/2+16)}
 
-const BUILD={haldi,sangeet,wedding};
+function lunch(){lights(0xfff8ec,0x8a7a66,.85,.7);
+ const L=80,D=50,cx=40;hall(L,D,'#d9cdb8');
+ const FL=['#ffffff','#ffffff','#fbf3e4','#f6c7d4','#f4a6b8','#e86a92','#f7c9a0','#ffd8b1'],GR=['#5d7f45','#7fae5a','#4a6b35'];
+ const W=26,T=3.6,H=3.2,h=W/2-T/2;
+ [[0,-h,W,T],[0,h,W,T],[-h,0,T,W-2*T],[h,0,T,W-2*T]].forEach(([dx,dz,w,d])=>{box(w,H,d,'#7a2a1c',cx+dx,0,dz);box(w+.4,.25,d+.4,'#f5f2ec',cx+dx,H,dz);box(w+.05,.35,d+.05,'#c9a227',cx+dx,H-.6,dz,GOLD)});
+ const dish=[];for(let k=-3;k<=3;k++){dish.push([cx+k*3.2,H+.55,-h]);dish.push([cx+k*3.2,H+.55,h])}for(let k=-2;k<=2;k++){dish.push([cx-h,H+.55,k*3.2]);dish.push([cx+h,H+.55,k*3.2])}
+ inst(new THREE.BoxGeometry(1.8,.7,1.2),mat('#c8ccd2',{metalness:.35,roughness:.35}),dish);
+ const P=6.5,PH=13;const posts=[[cx-P,-P],[cx+P,-P],[cx-P,P],[cx+P,P]];
+ posts.forEach(([x,z])=>box(1.6,PH,1.6,'#17592f',x,0,z));
+ [-P,P].forEach(z=>{box(2*P+3,1.3,1.3,'#17592f',cx,PH,z);box(2*P+3,.5,.05,'#ffffff',cx,PH+.4,z+(z>0?.68:-.68))});
+ [-P,P].forEach(dx=>box(1.3,1.3,2*P+3,'#17592f',cx+dx,PH,0));
+ [-P/2,0,P/2].forEach(dz=>box(2*P,.8,.8,'#17592f',cx,PH+1.3,dz));
+ const fp=[],gp=[];
+ posts.forEach(([x,z])=>{
+  for(let y=.3;y<PH+1.5;y+=.35){const dense=(y<4||y>PH-4)?7:3;for(let k=0;k<dense;k++){const a=rnd()*6.283,r=1.1+rnd()*(y<4||y>PH-4?1.6:.6);(rnd()<.8?fp:gp).push([x+Math.cos(a)*r,y,z+Math.sin(a)*r,.38+rnd()*.25])}}
+  for(let k=0;k<90;k++){const a=rnd()*6.283,r=rnd()*3.4;(rnd()<.75?fp:gp).push([x+Math.cos(a)*r,PH+1.2+rnd()*2.6-r*.4,z+Math.sin(a)*r,.45+rnd()*.3])}
+  for(let k=0;k<50;k++){const a=rnd()*6.283,r=1.5+rnd()*2.2;(rnd()<.7?fp:gp).push([x+Math.cos(a)*r,H+.4+rnd()*1.6,z+Math.sin(a)*r,.45])}});
+ for(let x=-P;x<=P;x+=.6)[-P,P].forEach(z=>{if(rnd()<.55)fp.push([cx+x,PH+1.4+rnd()*.5,z,.35]);if(rnd()<.4)gp.push([cx+x,PH-.2-rnd()*.8,z,.35])});
+ flowers(fp,FL);flowers(gp,GR);
+ const pots=[],leaf=[];[[-3,-P],[3,-P],[-3,P],[3,P],[-P,-3],[-P,3],[P,-3],[P,3],[0,0],[-3,0],[3,0]].forEach(([dx,dz])=>{const x=cx+dx,z=dz;pots.push([x,PH-3.2,z]);for(let k=0;k<26;k++){const a=rnd()*6.283,r=rnd()*1.3;leaf.push([x+Math.cos(a)*r,PH-3.4-rnd()*2.4+r*.6,z+Math.sin(a)*r,.3])}});
+ inst(new THREE.CylinderGeometry(.75,.55,1.1,12),mat('#e9e3d4'),pots);flowers(leaf,GR);
+ const glow=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xffb340,emissiveIntensity:1.4});
+ posts.forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.8,.5,.8),glow);m.position.set(x+(x<cx?1.6:-1.6),H+.5,z+(z<0?1.6:-1.6));scene.add(m)});
+ const sp=[];[[cx-25,-14],[cx-25,0],[cx-25,14],[cx+25,-14],[cx+25,0],[cx+25,14],[cx,-20],[cx,20]].forEach(p=>sp.push(p));
+ roundTables(sp,'#fbf6ec',['#ffffff','#f6c7d4','#7fae5a'],'#efe3c6');
+ label('Green canopy over the buffet',cx,PH+5,0);label('Flower cascades on pillars',cx+P,8,P+1.5);label('Hanging plants',cx-3,PH-4.5,-P);label('Buffet counter',cx,H+1.6,h+2.5);label('Guest tables (Radisson)',cx+25,5,14)}
+const BUILD={haldi,sangeet,wedding,lunch};
 function esc(t){return String(t).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}
 function show(name){if(!DATA[name])name='haldi';cur=name;const d=DATA[name];seed=7;
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===name));
