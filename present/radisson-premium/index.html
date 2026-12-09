@@ -33,6 +33,17 @@ h1,h2{font-family:Poppins,Inter,sans-serif;line-height:1.08;text-wrap:balance;ma
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>html.chk body{visibility:hidden}
+.paused{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:24px;font-family:Inter,sans-serif;background:#fbf7ef;color:#211a15}
+.paused img{height:72px;margin:0 auto 18px;display:block}.paused h1{font:700 24px Poppins,sans-serif;margin:0 0 8px}.paused p{margin:4px 0;color:#6b5d50}
+.paused a{color:#d90a16;font-weight:600}
+.logo{height:62px;width:auto;display:block;margin-bottom:6px}</style>
+<script>document.documentElement.classList.add('chk');
+(function(){var done=false;function show(){if(done)return;done=true;document.documentElement.classList.remove('chk')}
+setTimeout(show,3000);
+fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{live:true}}).then(function(j){
+ if(j&&j.live===false){var go=function(){document.body.innerHTML='<div class="paused"><div><img src="logo.png" alt="Lalitha Event Decors"><h1>This presentation is paused</h1><p>Please contact Lalitha Event Decors for the latest design and quotation.</p><p>B. Bhargav · <a href="tel:+918686612186">8686612186</a></p><p><a href="https://www.lalithaeventdecors.com">www.lalithaeventdecors.com</a></p></div></div>';done=false;show()};
+  if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}else show()}).catch(show)})();</script>
 </head>
 <body>
 <style>
@@ -48,7 +59,7 @@ h1{font-size:clamp(26px,4.2vw,40px);margin-top:4px}
 </style>
 <header class="top">
   <div>
-    <div class="brand">Lalitha Event Decors <span>· Quote 1</span></div>
+    <img class="logo" src="logo.png" alt="Lalitha Event Decors"><div class="brand"><span>Quote 1</span></div>
     <h1 id="ttl">Haldi on Savanna Lawn</h1>
     <div class="sub" id="sub">Tue 23 Feb 2027, 4:00 PM · Radisson Blu Vizag</div>
     <a class="qlink" href="#quotation" onclick="document.getElementById('quotation').scrollIntoView({behavior:'smooth'});return false">See Quote 1 (prices)</a>
@@ -61,19 +72,38 @@ h1{font-size:clamp(26px,4.2vw,40px);margin-top:4px}
   </div>
 </header>
 <style>
-.stage{position:relative;height:clamp(360px,64vh,780px);margin:0 max(4vw,16px);border-radius:18px;overflow:hidden;background:#cfe6f2;border:1px solid var(--line);touch-action:none}
+.stage{position:relative;height:clamp(420px,72vh,820px);margin:0 max(4vw,16px);border-radius:18px;overflow:hidden;background:#cfe6f2;border:1px solid var(--line);touch-action:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lb{background:rgba(24,16,10,.78);color:#fff;font:600 12px Inter,sans-serif;padding:3px 8px;border-radius:999px;white-space:nowrap}
 .nolab .lab{display:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;font:600 15px Inter,sans-serif;color:#3b2f25;background:#efe6d6}
 .hint{position:absolute;left:12px;bottom:12px;background:rgba(20,14,10,.62);color:#fff;font-size:13px;padding:6px 10px;border-radius:999px;pointer-events:none}
-.tools{position:absolute;right:10px;top:10px;display:flex;gap:6px}
-.tools button{min-height:44px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.92);color:#2a1f17;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.tools{position:absolute;right:10px;top:10px;left:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:none}
+.tools button,.nav button{pointer-events:auto}
+.nav{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+.nav button{width:46px;height:46px;border-radius:14px;border:0;background:rgba(255,255,255,.92);color:#2a1f17;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .08s}
+.nav button:active,.tools button:active{transform:scale(.94)}
+.nav button[aria-pressed=true],.tools button[aria-pressed=false]{background:#2a1f17;color:#fff}
+.nav svg{width:22px;height:22px}
+.nodim .lb.dim{display:none}
+.stage.full{position:fixed;inset:0;height:100dvh;margin:0;border-radius:0;border:0;z-index:60;padding-top:env(safe-area-inset-top)}
+.stage.full .tools{top:calc(10px + env(safe-area-inset-top))}
+.stage.full .nav{bottom:calc(10px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+.hint{transition:opacity .4s}.hint.gone{opacity:0}
+@media (max-width:560px){.tabs button{padding:0 13px;font-size:14px}.tools button{padding:0 11px;font-size:13px}.hint{font-size:12px;right:66px}}
+.tools button{min-height:44px;padding:0 13px;border-radius:12px;border:0;background:rgba(255,255,255,.92);color:#2a1f17;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 </style>
 <div class="stage" id="stage">
   <div class="load" id="load">Building the 3D model…</div>
-  <div class="tools"><button id="b-lab" aria-pressed="true">Labels</button><button id="b-top">Top view</button><button id="b-reset">Reset</button></div>
+  <div class="tools"><button id="b-lab" aria-pressed="true">Labels</button><button id="b-dim" aria-pressed="true">Sizes</button><button id="b-top">Top view</button><button id="b-reset">Reset</button></div>
+  <div class="nav">
+    <button id="b-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="b-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button id="b-spin" aria-label="Turn slowly" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+    <button id="b-full" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
   <div class="hint">Drag to turn · pinch or scroll to zoom · two fingers to move</div>
 </div>
 <style>
@@ -95,7 +125,7 @@ h1{font-size:clamp(26px,4.2vw,40px);margin-top:4px}
   <h2>Quote 1 – décor quotation</h2>
   <table class="qt"><thead><tr><th>Event</th><th>Date</th><th class="r">Package price</th></tr></thead>
   <tbody><tr><td><b>Pelli Koduku</b><br><small>Radisson Blu Resort (area to be confirmed)</small></td><td>Tue 23 Feb, morning</td><td class="r">₹75,000</td></tr><tr><td><b>Haldi</b><br><small>Savanna Lawn</small></td><td>Tue 23 Feb, 4:00 PM</td><td class="r">₹3,25,000</td></tr><tr><td><b>Sangeet</b><br><small>Krishna + Gosthani halls</small></td><td>Tue 23 Feb, 7:00 PM</td><td class="r">₹4,75,000</td></tr><tr><td><b>Wedding</b><br><small>All 3 halls</small></td><td>Wed 24 Feb, muhurtham 10:17 AM</td><td class="r">₹10,00,000</td></tr><tr><td><b>Pathway décor</b><br><small>Radisson pathways used for the events</small></td><td>Tue 23 – Wed 24 Feb</td><td class="r">₹75,000</td></tr><tr><td><b>Lunch</b><br><small>Dining area</small></td><td>Wed 24 Feb, after the wedding</td><td class="r">₹50,000</td></tr><tr class="tot"><td>Grand total (GST extra)</td><td></td><td class="r">₹20,00,000</td></tr></tbody></table>
-  <div class="qnotes"><div><h3>Notes</h3><ol><li>We use natural flowers only.</li><li>No puja materials or puja flowers will be supplied by us.</li><li>Mehandi, tattoo, flower garlands and jasmine flower packing are not included.</li><li>Bouquets for VIP guests are not included.</li><li>Chairs and round tables will be provided by Radisson.</li><li>A generator for power is included at every event.</li><li>The final look may vary from the reference images.</li><li>Flower prices may change with market rates near the event date, since February is peak wedding season.</li><li>Setup and takedown times will be as agreed with Radisson.</li></ol></div><div><h3>Terms</h3><ol><li>Prices are package prices per event. GST is not included.</li><li>Advance to confirm the booking and balance due as agreed.</li><li>Any items or changes beyond this list will be quoted separately.</li></ol></div></div>
+  <div class="qnotes"><div><h3>Notes</h3><ol><li>We use natural flowers only.</li><li>No puja materials or puja flowers will be supplied by us.</li><li>Mehandi, tattoo, flower garlands and jasmine flower packing are not included.</li><li>Bouquets for VIP guests are not included.</li><li>Chairs and round tables will be provided by Radisson.</li><li>A generator for power is included at every event.</li><li>The final look may vary from the reference images.</li><li>This quotation is valid for 15 days, till Thu 24 Dec 2026.</li><li>Flower prices may change with market rates near the event date, since February is peak wedding season.</li><li>Setup and takedown times will be as agreed with Radisson.</li></ol></div><div><h3>Terms</h3><ol><li>Prices are package prices per event. GST is not included.</li><li>Advance to confirm the booking and balance due as agreed.</li><li>Any items or changes beyond this list will be quoted separately.</li></ol></div></div>
   <a class="dl" href="Quote_1_Radisson_Vizag_Feb_2027.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download Quote 1 (PDF)</a>
 </section>
 <footer style="padding:18px max(4vw,16px) 30px;border-top:1px solid var(--line);color:var(--mute);font-size:14px"><b style="color:var(--red)">Lalitha Event Decors</b> · B. Bhargav · 8686612186 · <a href="https://www.lalithaeventdecors.com" style="color:var(--gold)">www.lalithaeventdecors.com</a></footer>
@@ -135,7 +165,7 @@ const hasLab=!!THREE.CSS2DRenderer;let lab=null;
 if(hasLab){lab=new THREE.CSS2DRenderer();lab.domElement.className='lab';stageEl.insertBefore(lab.domElement,stageEl.querySelector('.tools'))}
 const camera=new THREE.PerspectiveCamera(42,1,0.3,3000);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.49;controls.minDistance=6;controls.maxDistance=520;
+controls.enableDamping=true;controls.dampingFactor=.08;controls.rotateSpeed=.7;controls.zoomSpeed=.9;controls.screenSpacePanning=true;controls.autoRotateSpeed=.7;controls.maxPolarAngle=Math.PI*0.49;controls.minDistance=6;controls.maxDistance=520;
 let scene,cur='haldi';
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const MC={};
@@ -171,7 +201,7 @@ function lights(sky,ground,hi,sun,pos=[-90,150,70]){scene.add(new THREE.Hemisphe
  Object.assign(s.shadow.camera,{left:-150,right:150,top:150,bottom:-150,far:600});s.shadow.bias=-0.0005;scene.add(s)}
 function hall(L,D,floor){box(L,.2,D,floor,L/2,-.2,0);
  box(.6,22,D,'#efe6d6',-.3,0,0);box(L,22,.6,'#efe6d6',L/2,0,-D/2-.3);box(L,2.5,.6,'#e6dccb',L/2,0,D/2+.3);box(.6,2.5,D,'#e6dccb',L+.3,0,0)}
-function label(text,x,y,z){if(!hasLab)return;const d=document.createElement('div');d.className='lb';d.textContent=text;const o=new THREE.CSS2DObject(d);o.position.set(x,y,z);scene.add(o)}
+function label(text,x,y,z){if(!hasLab)return;const d=document.createElement('div');d.className=/\d/.test(text)&&/×|ft/.test(text)?'lb dim':'lb';d.textContent=text;const o=new THREE.CSS2DObject(d);o.position.set(x,y,z);scene.add(o)}
 function ledWall(x,z,ry,title,c1,c2){const t=tex(600,400,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.fillRect(0,0,w,h);
   c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=2;for(let i=1;i<6;i++){c.beginPath();c.arc(w/2,h/2,i*42,0,7);c.stroke()}
   c.fillStyle='#fff';c.font='600 58px Poppins,sans-serif';c.textAlign='center';c.fillText(title,w/2,h/2+20)});
@@ -391,9 +421,16 @@ function show(name){if(!DATA[name])name='haldi';cur=name;const d=DATA[name];seed
  if(scene){scene.traverse(o=>{if(o.geometry&&o.geometry!==FLW)o.geometry.dispose();if(o.element&&o.element.parentNode)o.element.parentNode.removeChild(o.element)})}
  scene=new THREE.Scene();scene.background=new THREE.Color(d.bg);stageEl.style.background='#'+d.bg.toString(16).padStart(6,'0');
  BUILD[name]();reset()}
-function reset(){const d=DATA[cur];camera.position.set(...d.cam);controls.target.set(...d.tgt);controls.update()}
+function reset(){const d=DATA[cur];const t=new THREE.Vector3(...d.tgt),o=new THREE.Vector3(...d.cam).sub(t);o.multiplyScalar(Math.min(1.8,Math.max(1,1.25/camera.aspect)));camera.position.copy(t).add(o);controls.target.copy(t);controls.update()}
 function topView(){const d=DATA[cur];camera.position.set(d.tgt[0]+30,cur==='haldi'?150:200,d.tgt[2]+.01);controls.target.set(d.tgt[0]+30,0,d.tgt[2]);controls.update()}
 document.getElementById('b-reset').addEventListener('click',reset);
+const bd=document.getElementById('b-dim');bd.addEventListener('click',()=>{const on=stageEl.classList.toggle('nodim');bd.setAttribute('aria-pressed',String(!on))});
+function zoom(f){const o=camera.position.clone().sub(controls.target);const L=Math.min(controls.maxDistance,Math.max(controls.minDistance,o.length()*f));camera.position.copy(controls.target).add(o.setLength(L));controls.update()}
+document.getElementById('b-in').addEventListener('click',()=>zoom(.8));document.getElementById('b-out').addEventListener('click',()=>zoom(1.25));
+const bs=document.getElementById('b-spin');bs.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;bs.setAttribute('aria-pressed',String(controls.autoRotate))});
+const bf=document.getElementById('b-full');bf.addEventListener('click',()=>{const on=stageEl.classList.toggle('full');document.body.classList.toggle('lock',on);bf.setAttribute('aria-pressed',String(on));bf.setAttribute('aria-label',on?'Exit full screen':'Full screen')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stageEl.classList.contains('full'))bf.click()});
+const hintEl=stageEl.querySelector('.hint');renderer.domElement.addEventListener('pointerdown',()=>{hintEl.classList.add('gone')},{once:true});
 document.getElementById('b-top').addEventListener('click',topView);
 const bl=document.getElementById('b-lab');if(!hasLab)bl.remove();else bl.addEventListener('click',()=>{const on=stageEl.classList.toggle('nolab');bl.setAttribute('aria-pressed',String(!on))});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.s)location.hash=b.dataset.s;else show(b.dataset.s)}));

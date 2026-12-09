@@ -237,6 +237,13 @@ body.simple #easyBar.on{display:flex}
 .hhead .sp{flex:1}
 .hnew{width:100%;display:flex;align-items:center;gap:14px;padding:18px;border:0;border-radius:16px;background:var(--accent);color:#fff;text-align:left;cursor:pointer;font:700 18px var(--ui)}
 .hnew .i{width:30px;height:30px;flex:none}
+.pres{display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.ppill{font:600 13px var(--ui);padding:5px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.ppill.live{background:#e3f4e6;color:#1d6b2f}.ppill.off{background:#fbe3e3;color:#b3121c}
+.pbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 14px var(--ui);cursor:pointer;transition:transform .08s}
+.pbtn:active{transform:scale(.95)}.pbtn.arm,.pbtn.stop{border-color:#b3121c;color:#b3121c}.pbtn.arm{background:#b3121c;color:#fff}
+#ghTok{height:48px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);padding:0 12px;font:16px var(--ui);margin:6px 0 10px}
 .hnew small{display:block;font:500 13px var(--ui);opacity:.92;margin-top:3px}
 .hnew:active{transform:scale(.98)}
 .hrow{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 10px}
@@ -577,7 +584,8 @@ body.focus #focusExit{display:grid}
       <button class="ibtn" id="homeSet" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button></div>
     <button class="hnew" id="homeNew"><svg class="i"><use href="#i-plus"/></svg><span>New design<small>Pick the event and hall size. The decor is added for you.</small></span></button>
     <div class="hrow"><h4>Client 3D presentations</h4><span>Share the link with your customer</span></div>
-    <a class="hnew" href="present/radisson-premium/" target="_blank" rel="noopener" style="text-decoration:none;background:#8a6a12"><svg class="i"><use href="#i-folder"/></svg><span>Radisson Vizag – Premium décor<small>Haldi, Sangeet and Wedding · 23–24 Feb 2027</small></span></a>
+    <div class="pres"><a class="hnew" href="present/radisson-premium/" target="_blank" rel="noopener" style="text-decoration:none;background:#8a6a12"><svg class="i"><use href="#i-folder"/></svg><span>Radisson Vizag – Quote 1<small>Haldi, Sangeet, Wedding and Lunch · 23–24 Feb 2027</small></span></a>
+      <div class="prow"><span class="ppill" data-pill>Checking link…</span><button class="pbtn" data-pres="present/radisson-premium" disabled>…</button></div></div>
     <div class="hrow"><h4>My designs</h4><span id="homeCount"></span></div>
     <input id="homeSearch" type="search" placeholder="Search designs" aria-label="Search designs" hidden>
     <div class="hgrid" id="homeList"></div>
@@ -723,8 +731,19 @@ body.focus #focusExit{display:grid}
         <button class="row-btn" id="setLock"><svg class="i"><use href="#i-lock"/></svg><span>Lock hall walls &amp; floor<small id="setLockState">Off: everything can be moved</small></span></button>
         <button class="row-btn" id="setFast"><svg class="i"><use href="#i-play"/></svg><span>Fast mode<small id="setFastState">Off</small></span></button>
         <button class="row-btn" id="setKeys"><svg class="i"><use href="#i-list"/></svg><span>Keyboard shortcuts<small>For PC and Mac</small></span></button>
+        <button class="row-btn" id="setGh"><svg class="i"><use href="#i-lock"/></svg><span>Customer link control<small id="setGhState">GitHub key not added</small></span></button>
         <button class="row-btn" id="setReload"><svg class="i"><use href="#i-download"/></svg><span>Check for update<small id="setVer">Decor 3D</small></span></button>
       </div>
+    </div>
+
+    <div class="sheet" id="sheetGh" role="dialog" aria-label="Customer link control">
+      <div class="grab"></div>
+      <div class="top"><h3>Customer link control</h3><button class="ibtn" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+      <p class="dlnote">To stop or start a customer link from this phone, add a GitHub key once. It is saved only on this phone, never in the app code.</p>
+      <p class="dlnote">On github.com: Settings → Developer settings → Fine-grained tokens → Generate. Repository: only <b>L-Design</b>. Permission: <b>Contents – Read and write</b>. Copy the key and paste it here.</p>
+      <input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste GitHub key" aria-label="GitHub key">
+      <div class="list"><button class="row-btn" id="ghSave"><svg class="i"><use href="#i-check"/></svg><span>Save key<small>Only on this phone</small></span></button>
+      <button class="row-btn" id="ghDel"><svg class="i"><use href="#i-trash"/></svg><span>Remove key from this phone<small>Tap twice to remove</small></span></button></div>
     </div>
 
     <div class="sheet" id="sheetMore" role="dialog" aria-label="Item options">
@@ -3876,7 +3895,7 @@ function openSkpHelp(){ toast('A .skp file can only be opened by SketchUp. In Sk
 
 $('#daeFile').addEventListener('change',e=>{ const f=e.target.files; if(f&&f.length) importSketchUp(f).catch(err=>bad('Could not open that file: '+err.message)); e.target.value=''; });
 /* ===================== Round 4: settings, quotation, stock, PDF, favourites ===================== */
-const APP_VER='v1.20';
+const APP_VER='v1.22';
 const SET={rates:{},stock:{},favs:[],recent:[],lib:null,_u:0};
 async function settingsLoad(){
   let v=await idbReq('readonly',st=>st.get('settings'));
@@ -5878,6 +5897,42 @@ function loop(now){
 setTool('select');
 requestAnimationFrame(loop);
 boot();
+
+/* Customer link control: stop or start a client presentation link */
+const GH={owner:'Bhargavramya',repo:'L-Design',key:'d3d-ghkey'};
+const ghKey=()=>{try{return localStorage.getItem(GH.key)||''}catch(e){return ''}};
+async function presLive(path){try{const r=await fetch(path+'/status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return true;const j=await r.json();return j.live!==false}catch(e){return null}}
+async function ghSetLive(path,live){const api=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}/status.json`;
+ const h={Authorization:'Bearer '+ghKey(),Accept:'application/vnd.github+json'};
+ const g=await fetch(api+'?ref=main&t='+Date.now(),{headers:h,cache:'no-store'});if(g.status===401)throw new Error('key');
+ const body={message:(live?'Start':'Stop')+' customer link: '+path,content:btoa(JSON.stringify({live})+'\n'),branch:'main'};if(g.ok)body.sha=(await g.json()).sha;
+ const p=await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},h),body:JSON.stringify(body)});
+ if(p.status===401||p.status===403||p.status===404)throw new Error('key');if(!p.ok)throw new Error('net')}
+function presPaint(btn,live){const pill=btn.parentNode.querySelector('[data-pill]');btn.disabled=false;btn.classList.remove('arm');
+ if(live===null){pill.className='ppill';pill.textContent='Offline – status unknown';btn.textContent='Retry';btn.dataset.live='';btn.classList.remove('stop');return}
+ btn.dataset.live=live?'1':'0';pill.className='ppill '+(live?'live':'off');pill.textContent=live?'Link is live':'Link is stopped';
+ btn.textContent=live?'Stop link':'Start link';btn.classList.toggle('stop',live)}
+async function presRefresh(){for(const b of document.querySelectorAll('[data-pres]')){const k='d3d-pres:'+b.dataset.pres;let live=await presLive(b.dataset.pres);
+ try{const p=JSON.parse(localStorage.getItem(k)||'null');if(p&&Date.now()-p.t<180000)live=p.live;else localStorage.removeItem(k)}catch(e){}presPaint(b,live)}}
+document.querySelectorAll('[data-pres]').forEach(b=>b.addEventListener('click',async()=>{
+ if(b.dataset.live===''){presRefresh();return}
+ if(!ghKey()){toast('Add your GitHub key first');openGh();return}
+ const live=b.dataset.live==='1';
+ if(live&&!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again to stop';buzz([30,40,30]);clearTimeout(b._t);b._t=setTimeout(()=>presPaint(b,true),3500);return}
+ clearTimeout(b._t);b.disabled=true;b.textContent=live?'Stopping…':'Starting…';
+ try{await ghSetLive(b.dataset.pres,!live);try{localStorage.setItem('d3d-pres:'+b.dataset.pres,JSON.stringify({live:!live,t:Date.now()}))}catch(e){}
+  presPaint(b,!live);buzz([12,60,12]);toast(live?'Link stopped. Customers see a "paused" page within about a minute.':'Link started again. It opens for customers within about a minute.')}
+ catch(e){presPaint(b,live);buzz(120);if(e.message==='key'){toast('GitHub key is missing or wrong');openGh()}else toast('Could not reach GitHub. Check internet and try again.')}}));
+function openGh(){$('#ghTok').value='';$('#ghTok').placeholder=ghKey()?'Key saved – paste a new one to replace':'Paste GitHub key';openSheet('sheetGh')}
+function ghState(){const e=$('#setGhState');if(e)e.textContent=ghKey()?'GitHub key added on this phone':'GitHub key not added'}
+$('#setGh').addEventListener('click',openGh);
+$('#ghSave').addEventListener('click',()=>{const v=$('#ghTok').value.trim();if(!v){toast('Paste the key first');buzz(120);$('#ghTok').focus();return}
+ try{localStorage.setItem(GH.key,v)}catch(e){}ghState();buzz([12,60,12]);toast('GitHub key saved on this phone');$('#ghTok').value=''});
+$('#ghDel').addEventListener('click',function(){if(!ghKey()){toast('No key on this phone');return}
+ if(!this.classList.contains('arm')){this.classList.add('arm');this.querySelector('small').textContent='Tap again to remove the key';buzz([30,40,30]);setTimeout(()=>{this.classList.remove('arm');this.querySelector('small').textContent='Tap twice to remove'},3500);return}
+ try{localStorage.removeItem(GH.key)}catch(e){}this.classList.remove('arm');this.querySelector('small').textContent='Tap twice to remove';ghState();toast('Key removed from this phone')});
+ghState();presRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)presRefresh()});
+
 })();
 </script>
 
