@@ -15,6 +15,29 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
+<div id="pinLock" role="dialog" aria-label="Enter PIN" style="position:fixed;inset:0;z-index:2147483000;background:#fbf7ef;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;color:#211a15;-webkit-user-select:none;user-select:none;touch-action:manipulation;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)">
+<style>#pinLock .pk{width:72px;height:72px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);font:600 26px system-ui,sans-serif;color:#211a15;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+#pinLock .pk:active{transform:scale(.92);background:#f3ebdd}#pinLock .pd{width:14px;height:14px;border-radius:50%;border:2px solid #8a6a12;display:inline-block;margin:0 8px}#pinLock .pd.f{background:#8a6a12}
+#pinLock .shake{animation:pinsh .35s}@keyframes pinsh{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-6px)}}
+@media (prefers-color-scheme:dark){#pinLock{background:#16110e!important;color:#f4ece1!important}#pinLock .pk{background:#2a211b;color:#f4ece1}}</style>
+<div style="text-align:center">
+<img src="icon-192.png" alt="" style="width:72px;height:72px;border-radius:18px;margin:0 auto 12px;display:block">
+<div style="font-weight:700;font-size:20px">Decor 3D</div><div id="pinMsg" style="font-size:14px;opacity:.75;margin:6px 0 18px">Enter PIN</div>
+<div id="pinDots" style="margin-bottom:26px"><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="pd"></span></div>
+<div style="display:grid;grid-template-columns:repeat(3,72px);gap:16px 22px;justify-content:center">
+<button class="pk">1</button><button class="pk">2</button><button class="pk">3</button><button class="pk">4</button><button class="pk">5</button><button class="pk">6</button><button class="pk">7</button><button class="pk">8</button><button class="pk">9</button><span></span><button class="pk">0</button><button class="pk" aria-label="Delete" style="background:transparent;box-shadow:none;font-size:22px">&#9003;</button>
+</div></div></div>
+<script>(function(){var K='d3d-pin-ok',H='ab2df92748c590f74d893e476dd675179b9c6fea66287e66cddda53fcc1c724e',L=document.getElementById('pinLock');
+try{if(localStorage.getItem(K)===H){L.remove();return}}catch(e){}
+document.documentElement.style.overflow='hidden';var v='',dots=L.querySelectorAll('.pd'),msg=document.getElementById('pinMsg');
+function paint(){dots.forEach(function(d,i){d.classList.toggle('f',i<v.length)})}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+async function check(){var b=new TextEncoder().encode('lalitha-d3d:'+v),h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+ if(h===H){try{localStorage.setItem(K,H)}catch(e){}buzz([12,60,12]);document.documentElement.style.overflow='';L.remove()}
+ else{buzz(150);msg.textContent='Wrong PIN, try again';var dd=document.getElementById('pinDots');dd.classList.remove('shake');void dd.offsetWidth;dd.classList.add('shake');setTimeout(function(){v='';paint()},350)}}
+L.querySelectorAll('.pk').forEach(function(b){b.addEventListener('click',function(){buzz(6);if(b.getAttribute('aria-label')==='Delete'){v=v.slice(0,-1)}else if(v.length<4){v+=b.textContent}paint();if(v.length===4)check()})});
+document.addEventListener('keydown',function(e){if(!document.getElementById('pinLock'))return;if(/^[0-9]$/.test(e.key)&&v.length<4){v+=e.key;paint();if(v.length===4)check()}else if(e.key==='Backspace'){v=v.slice(0,-1);paint()}});
+})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
@@ -731,6 +754,7 @@ body.focus #focusExit{display:grid}
         <button class="row-btn" id="setLock"><svg class="i"><use href="#i-lock"/></svg><span>Lock hall walls &amp; floor<small id="setLockState">Off: everything can be moved</small></span></button>
         <button class="row-btn" id="setFast"><svg class="i"><use href="#i-play"/></svg><span>Fast mode<small id="setFastState">Off</small></span></button>
         <button class="row-btn" id="setKeys"><svg class="i"><use href="#i-list"/></svg><span>Keyboard shortcuts<small>For PC and Mac</small></span></button>
+        <button class="row-btn" id="setPinLock" onclick="try{localStorage.removeItem('d3d-pin-ok')}catch(e){};location.reload()"><svg class="i"><use href="#i-lock"/></svg><span>Lock app now<small>Asks for the PIN again on this device</small></span></button>
         <button class="row-btn" id="setGh"><svg class="i"><use href="#i-lock"/></svg><span>Customer link control<small id="setGhState">GitHub key not added</small></span></button>
         <button class="row-btn" id="setReload"><svg class="i"><use href="#i-download"/></svg><span>Check for update<small id="setVer">Decor 3D</small></span></button>
       </div>
@@ -3895,7 +3919,7 @@ function openSkpHelp(){ toast('A .skp file can only be opened by SketchUp. In Sk
 
 $('#daeFile').addEventListener('change',e=>{ const f=e.target.files; if(f&&f.length) importSketchUp(f).catch(err=>bad('Could not open that file: '+err.message)); e.target.value=''; });
 /* ===================== Round 4: settings, quotation, stock, PDF, favourites ===================== */
-const APP_VER='v1.22';
+const APP_VER='v1.23';
 const SET={rates:{},stock:{},favs:[],recent:[],lib:null,_u:0};
 async function settingsLoad(){
   let v=await idbReq('readonly',st=>st.get('settings'));
