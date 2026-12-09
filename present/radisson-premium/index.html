@@ -93,8 +93,8 @@ const DATA={
   items:['40 ft black backdrop with glowing gold arch frames, as per the reference','7 crystal chandeliers inside the arches','Flower bed along the stage front: white, blush and lavender with tall candles','Floral column beside the centre arch and couple sofa on stage','Polished wood-look stage, 40 × 16 × 2 ft','Black and white dance floor, 16 × 16 ft','LED wall, 12 × 8 ft, beside the stage','Lighting truss with RGB lights, blinders and DJ console','Entrance: gold arches with white flowers, chandelier, welcome board and lanterns','20 round tables with chairs for 300 guests (provided by Radisson)']},
  wedding:{t:'Wedding across all 3 halls',s:'Wed 24 Feb 2027, muhurtham 10:17 AM · Radisson Blu Vizag',bg:0xece3d4,
   cam:[66,26,48],tgt:[12,10,0],
-  facts:[['Venue','Godavari + Krishna + Gosthani'],['Guests','500 to 600'],['Stage','56 × 24 × 3 ft, facing east'],['Mandap','About 54 ft (8 + 38 + 8)'],['LED wall','12 × 8 ft'],['Seating','400 chairs + VVIP sofas'],['Flowers','Orange, peach, burgundy, ivory']],
-  items:['Central mandap canopy covered in roses, with hanging jasmine strings and gold bells','Canopy pillars wrapped in jasmine with rose clusters, brass urlis at the base','Ivory arched backdrop with floral Ganesha, white drapes behind','Gold jali wings with flower rows, carved gold pillars wrapped in flowers','Tall brass lamp stands, kuthuvilakku lamps and banana plants','Couple sofa, 4 low chairs and a mixed flower bed along the stage front','8 ft steps on both sides of the stage','LED wall, 12 × 8 ft, beside the stage','400 guest chairs facing the stage, on both sides of the red carpet aisle','VVIP gallery with sofas and barricading','VVIP entrance with red carpet (location to be confirmed with Radisson)','2 entrance arches with jasmine strings, rose tops and bells: hall entrance and car drop','Photo booth in the lobby, 16 ft long']}
+  facts:[['Venue','Godavari + Krishna + Gosthani'],['Guests','500 to 600'],['Stage','56 × 24 × 3 ft, facing east'],['Mandap','About 54 ft (8 + 38 + 8)'],['LED wall','12 × 8 ft'],['Seating','400 chairs + VVIP sofas'],['Flowers','Pink, white and green']],
+  items:['Central mandap canopy covered in pink and white roses with greenery, hanging jasmine strings and gold bells','Canopy pillars wrapped in jasmine with rose clusters, brass urlis at the base','Ivory arched backdrop with floral Ganesha, white drapes behind','Gold jali wings with flower rows, carved gold pillars wrapped in flowers','Tall brass lamp stands, kuthuvilakku lamps and banana plants','Couple sofa, 4 low chairs and a mixed flower bed along the stage front','8 ft steps on both sides of the stage','LED wall, 12 × 8 ft, beside the stage','400 guest chairs facing the stage, on both sides of the red carpet aisle','VVIP gallery with sofas and barricading','VVIP entrance with red carpet (location to be confirmed with Radisson)','2 entrance arches with jasmine strings, rose tops and bells: hall entrance and car drop','Photo booth in the lobby, 16 ft long']}
 };
 const stageEl=document.getElementById('stage');
 if(!window.THREE||!THREE.OrbitControls){document.getElementById('load').textContent='The 3D library could not load. Check your connection and reopen this page.';}
@@ -161,8 +161,8 @@ function entranceArch(x,z0,w,h,style){ // opening spans z, faces +x/-x
   for(let z=zA+1.4;z<=zB-1.4;z+=.7)flowers(strandPts(x+.7,h-.4,z,2.2+((z*3)%1.5),.38).map(p=>[...p,.2]),['#ffffff','#f59e0b']);
  }else if(style==='wedding'){
   const st=[];[zA,zB].forEach(zc=>{for(let a=0;a<12;a++){const ang=a/12*Math.PI*2;strandPts(x+Math.cos(ang)*.9,h,zc+Math.sin(ang)*.9,h,.36).forEach(p=>st.push([...p,.22]))}});flowers(st,['#ffffff','#fffaf0']);
-  const rb=[];[zA,zB].forEach(zc=>{for(let y=1.5;y<h;y+=2.6)for(let k=0;k<26;k++){const a=rnd()*6.3,r=1.1+rnd()*.4;rb.push([x+Math.cos(a)*r,y+(rnd()-.5)*1,zc+Math.sin(a)*r,.4])}});flowers(rb,['#f4a6b8','#f9d1d9','#ffffff','#f2b38b']);
-  box(2,1.4,w+2.4,'#fdf8ee',x,h,z0);const tp=[];for(let z=zA-1.2;z<=zB+1.2;z+=.35)for(let k=0;k<5;k++)tp.push([x+(rnd()-.5)*2.4,h+1.2+rnd()*1.4,z,.5]);flowers(tp,['#f4a6b8','#ffffff','#f9d1d9','#f2b38b','#e8762c']);
+  const rb=[];[zA,zB].forEach(zc=>{for(let y=1.5;y<h;y+=2.6)for(let k=0;k<26;k++){const a=rnd()*6.3,r=1.1+rnd()*.4;rb.push([x+Math.cos(a)*r,y+(rnd()-.5)*1,zc+Math.sin(a)*r,.4])}});flowers(rb,['#f4a6b8','#f9d1d9','#ffffff','#7fae5a']);
+  box(2,1.4,w+2.4,'#fdf8ee',x,h,z0);const tp=[];for(let z=zA-1.2;z<=zB+1.2;z+=.35)for(let k=0;k<5;k++)tp.push([x+(rnd()-.5)*2.4,h+1.2+rnd()*1.4,z,.5]);flowers(tp,['#f4a6b8','#ffffff','#f9d1d9','#7fae5a','#e86a92']);
   const sw=[];for(let s=0;s<2;s++){const a=zA+1.2+s*(w-2.4)/2,b=a+(w-2.4)/2;for(let r=0;r<4;r++)for(let t=0;t<=22;t++){const u=t/22,z=a+(b-a)*u,y=h-.3-r*.45-Math.sin(u*Math.PI)*(2.6-r*.2);sw.push([x+.4,y,z,.24])}}flowers(sw,['#ffffff','#fde68a','#ffffff']);
   const bl=[];for(let z=zA+1.5;z<=zB-1.5;z+=1.2)bl.push([x+.4,h-4.2-Math.sin((z-zA)/w*Math.PI)*.4,z]);inst(new THREE.ConeGeometry(.28,.5,10),mat('#d4af37',GOLD),bl);
   [zA-1.8,zB+1.8].forEach(z=>{box(.8,1.2,.8,'#1e1a14',x+2,0,z);const fl=add(new THREE.SphereGeometry(.25,8,6),new THREE.MeshStandardMaterial({color:0xffd89a,emissive:0xffb347,emissiveIntensity:2}),x+2,.6,z,0,false)});
@@ -278,19 +278,19 @@ function wedding(){lights(0xfff8ec,0x8a7a66,.8,.7);
  box(24,3,56,'#f6f1e8',12,0,0);box(24.02,.05,56.02,'#efe4d0',12,3,0);
  [-24,24].forEach(z=>{for(let s=0;s<3;s++)box(1.4,3-s,8,'#efe7da',24.7+s*1.4,0,z)});
  for(let z=-27.5;z<=27.5;z+=1.25)box(.5,17,1.15,(Math.round(z/1.25))%2?'#fbf9f4':'#f1ece2',.6,3,z);
- const RC=['#e8762c','#f2b38b','#7d1f2c','#fbf3e4','#d9573a','#fbf3e4','#f4a6b8','#ffffff'];
+ const RC=['#f4a6b8','#f9d1d9','#ffffff','#fbf3e4','#e86a92','#ffffff','#7fae5a','#f7c6d3'];
  const ap=new THREE.Shape();ap.moveTo(-6,0);ap.lineTo(-6,8);ap.absarc(0,8,6,Math.PI,0,true);ap.lineTo(6,0);
  const apm=new THREE.Mesh(new THREE.ExtrudeGeometry(ap,{depth:.5,bevelEnabled:false}),mat('#fbf6ea'));apm.rotation.y=Math.PI/2;apm.position.set(1.4,3,0);scene.add(apm);
  const aa=arc(2.1,11,0,6,0,Math.PI,50);line([[2.1,3,-6],[2.1,11,-6]],.12,mat('#d4af37',GOLD));line([[2.1,3,6],[2.1,11,6]],.12,mat('#d4af37',GOLD));line(aa,.12,mat('#d4af37',GOLD));
  const ag=[];aa.forEach(p=>{for(let k=0;k<3;k++)ag.push([2.4,p[1]+(rnd()-.5)*.6,p[2]+(rnd()-.5)*.6,.36])});flowers(ag,RC);
  const gz=add(new THREE.TorusGeometry(1.9,.3,10,32),mat('#d4af37',GOLD),2.1,11,0);gz.rotation.y=Math.PI/2;
- const gn=[];for(let k=0;k<90;k++){const a=rnd()*6.3,r=1.7*Math.sqrt(rnd());gn.push([2.3,11+Math.sin(a)*r,Math.cos(a)*r,.26])}flowers(gn,['#ffffff','#fbf3e4','#f2b38b']);
+ const gn=[];for(let k=0;k<90;k++){const a=rnd()*6.3,r=1.7*Math.sqrt(rnd());gn.push([2.3,11+Math.sin(a)*r,Math.cos(a)*r,.26])}flowers(gn,['#ffffff','#fbf3e4','#f9d1d9']);
  const jali=tex(256,256,(c,w)=>{c.fillStyle='#6a4a12';c.fillRect(0,0,w,w);c.strokeStyle='#ffd77a';c.lineWidth=5;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=i*64+32,y=j*64+32;c.beginPath();c.arc(x,y,24,0,7);c.stroke();c.beginPath();c.moveTo(x-30,y);c.lineTo(x,y-30);c.lineTo(x+30,y);c.lineTo(x,y+30);c.closePath();c.stroke()}},[2,3]);
  const jm=new THREE.MeshStandardMaterial({map:jali,emissive:0xffffff,emissiveMap:jali,emissiveIntensity:.35,metalness:.5,roughness:.4});
  [-1,1].forEach(sg=>{[[9.5,18],[19.5,27]].forEach(([a,b])=>{add(new THREE.BoxGeometry(.4,11,b-a),jm,2.6,8.5,sg*(a+b)/2);
   const fr=[];for(let z=a;z<=b;z+=.35)for(let k=0;k<4;k++)fr.push([2.6+(rnd()-.5)*1.4,14.2+rnd()*1.2,sg*z,.42]);flowers(fr,RC)});
   [19,27].forEach(z=>{const zz=sg*z;cyl(1.1,1.3,1.4,'#c9a227',19,3,zz,GOLD);cyl(.75,.75,11,'#d9b44a',19,4.4,zz,GOLD);for(let k=0;k<4;k++)cyl(.95,.95,.35,'#c9a227',19,6+k*2.6,zz,GOLD);cyl(1.05,.75,1.5,'#c9a227',19,15.4,zz,GOLD);
-   const w=[];for(let t=0;t<150;t++){const a=t*.45,y=4.6+t*.072;w.push([19+Math.cos(a)*1.05,y,zz+Math.sin(a)*1.05,.36])}flowers(w,['#fbf3e4','#fbf3e4','#e8762c','#7d1f2c','#f2b38b'])});
+   const w=[];for(let t=0;t<150;t++){const a=t*.45,y=4.6+t*.072;w.push([19+Math.cos(a)*1.05,y,zz+Math.sin(a)*1.05,.36])}flowers(w,['#ffffff','#fbf3e4','#f4a6b8','#e86a92','#7fae5a'])});
   box(2,1.2,9.6,'#c9a227',19,16.9,sg*23,GOLD);const tg=[];for(let z=18.4;z<=27.6;z+=.35)for(let k=0;k<4;k++)tg.push([19+(rnd()-.5)*1.8,18.1+rnd()*1,sg*z,.42]);flowers(tg,RC);
   const hs=[];for(let z=19.8;z<=26.2;z+=.5)strandPts(19.6,16.8,sg*z,3+rnd()*1.5,.36).forEach(p=>hs.push([...p,.13]));flowers(hs,['#ffffff','#fffbe8']);
   [[21.5,sg*10.5],[21.5,sg*26.6]].forEach(([x,z])=>{cyl(.9,.9,.5,'#c9a227',x,3,z,GOLD);for(let t=0;t<6;t++)cyl(1.1-t*.15,1.1-t*.15,.18,'#c9a227',x,4+t*1.4,z,GOLD);cyl(.12,.12,8.6,'#c9a227',x,3.4,z,GOLD);
@@ -310,8 +310,8 @@ function wedding(){lights(0xfff8ec,0x8a7a66,.8,.7);
  box(7,1.4,2.8,'#fbf6ea',10,3,0);box(.7,2.6,7.4,'#d4af37',8.7,3,0,GOLD);
  [-7,-4.5,4.5,7].forEach(z=>{box(1.3,1,1.3,'#efe2c8',14.5,3,z);box(1.35,.12,1.35,'#d4af37',14.5,4,z,GOLD)});
  [-4,-2,0,2,4].forEach(z=>{cyl(.1,.1,3.2,'#c9a227',22.4,3,z,GOLD);cyl(.55,.18,.35,'#c9a227',22.4,6.2,z,GOLD);flowers([[22.4,6.75,z,.12]],['#ffd27a'],{emissive:0xffa94d,emissiveIntensity:2.2})});
- const fr=[];for(let z=-27.5;z<=27.5;z+=.32)for(let k=0;k<5;k++)fr.push([23+rnd()*1.4,3.2+rnd()*1.2,z+(rnd()-.5)*.3,.4+rnd()*.2]);flowers(fr,RC.concat(['#fde68a','#5d7f45']));
- ledWall(34,-23.5,Math.PI/4,'Shubha Vivaham','#7d1f2c','#e8762c');
+ const fr=[];for(let z=-27.5;z<=27.5;z+=.32)for(let k=0;k<5;k++)fr.push([23+rnd()*1.4,3.2+rnd()*1.2,z+(rnd()-.5)*.3,.4+rnd()*.2]);flowers(fr,RC.concat(['#5d7f45']));
+ ledWall(34,-23.5,Math.PI/4,'Shubha Vivaham','#b0476e','#7fae5a');
  const sof=[];for(let r=0;r<3;r++)for(let z=-22;z<=-6;z+=4)sof.push([33+r*5,1,z]);for(let r=0;r<3;r++)for(let z=6;z<=22;z+=4)sof.push([33+r*5,1,z]);
  inst(new THREE.BoxGeometry(2.6,1.4,3.4),mat('#f4ead6'),sof);inst(new THREE.BoxGeometry(.6,2.6,3.4),mat('#d4af37',GOLD),sof.map(s=>[s[0]+1.4,1,s[2]]));
  const posts=[];for(let x=30;x<=46;x+=4){posts.push([x,1.6,-24]);posts.push([x,1.6,-4])}for(let z=-24;z<=-4;z+=4)posts.push([46,1.6,z]);
