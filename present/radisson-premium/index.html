@@ -93,7 +93,7 @@ const DATA={
   items:['40 ft black backdrop with glowing gold arch frames, as per the reference','7 crystal chandeliers inside the arches','Flower bed along the stage front: white, blush and lavender with tall candles','Floral column beside the centre arch and couple sofa on stage','Polished wood-look stage, 40 × 16 × 2 ft','Black and white dance floor, 16 × 16 ft','LED wall, 12 × 8 ft, beside the stage','Lighting truss with RGB lights, blinders and DJ console','Entrance: gold arches with white flowers, chandelier, welcome board and lanterns','20 round tables with chairs for 300 guests (provided by Radisson)']},
  wedding:{t:'Wedding across all 3 halls',s:'Wed 24 Feb 2027, muhurtham 10:17 AM · Radisson Blu Vizag',bg:0xece3d4,
   cam:[66,26,48],tgt:[12,10,0],
-  facts:[['Venue','Godavari + Krishna + Gosthani'],['Guests','500 to 600'],['Stage','56 × 24 × 3 ft, facing east'],['Mandap','About 54 ft (8 + 38 + 8)'],['LED wall','12 × 8 ft'],['Seating','400 chairs + VVIP sofas'],['Flowers','Pink, white and green']],
+  facts:[['Venue','Godavari + Krishna + Gosthani'],['Guests','500 to 600'],['Stage','56 × 24 × 3 ft, facing east'],['Mandap','About 54 ft (8 + 38 + 8)'],['LED wall','12 × 8 ft'],['Seating','400 chairs + 10 round tables + VVIP sofas'],['Flowers','Pink, white and green']],
   items:['Central mandap canopy covered in pink and white roses with greenery, hanging jasmine strings and gold bells','Canopy pillars wrapped in jasmine with rose clusters, brass urlis at the base','Ivory arched backdrop with floral Ganesha, white drapes behind','Gold jali wings with flower rows, carved gold pillars wrapped in flowers','Tall brass lamp stands, kuthuvilakku lamps and banana plants','Couple sofa, 4 low chairs and a mixed flower bed along the stage front','8 ft steps on both sides of the stage','LED wall, 12 × 8 ft, beside the stage','400 guest chairs facing the stage, on both sides of the red carpet aisle','VVIP gallery with sofas and barricading','VVIP entrance with red carpet (location to be confirmed with Radisson)','2 entrance arches with jasmine strings, rose tops and bells: hall entrance and car drop','Photo booth in the lobby, 16 ft long']}
 };
 const stageEl=document.getElementById('stage');
@@ -319,6 +319,7 @@ function wedding(){lights(0xfff8ec,0x8a7a66,.8,.7);
  box(16,.15,.15,'#8b1a1a',38,3,-24);box(16,.15,.15,'#8b1a1a',38,3,-4);box(.15,.15,20,'#8b1a1a',46,3,-14);
  box(L-48,.08,6,'#b3122a',(L+48)/2,0,0);box(5,.08,24,'#b3122a',36,0,16.6);
  const ch=[];for(let r=0;r<20;r++){const x=52+r*3.2;for(let z=4.5;z<=26;z+=2.2){ch.push([x,z,Math.PI]);ch.push([x,-z,Math.PI])}}chairs(ch,'#efe3c6');
+ roundTables([[124,10],[124,22],[140,10],[140,22],[156,16],[124,-10],[124,-22],[140,-10],[140,-22],[156,-16]],'#fbf6ec',['#f4a6b8','#ffffff','#7fae5a'],'#c9a227');
  box(60,.2,30,'#e7dccb',L+30,-.2,0);box(46,.08,6,'#b3122a',L+24,0,0);
  entranceArch(L-2,0,12,13,'wedding');entranceArch(L+28,0,12,13,'wedding');
  entranceArch(36,D/2+.6,7,10,'wedding');
@@ -326,7 +327,7 @@ function wedding(){lights(0xfff8ec,0x8a7a66,.8,.7);
  const pb=[];for(let x=117;x<=133;x+=.4)for(let k=0;k<2;k++)pb.push([x,8.3+rnd()*.6,D/2+15.4,.5]);for(let y=0;y<8;y+=.4)for(let k=0;k<2;k++){pb.push([117+rnd()*.4,y,D/2+15.4,.5]);pb.push([133-rnd()*.4,y,D/2+15.4,.5])}flowers(pb,RC);
  label('Mandap canopy',CX,23.5,0);label('Ivory arch with Ganesha',2,17.5,0);label('Gold jali wings',2.6,16.5,-14);label('Carved gold pillars',19,19.5,23);
  label('Stage 56 × 24 × 3 ft',24,4.6,-14);label('Steps 8 ft',27,3.6,24);label('LED wall 12 × 8 ft',34,14.5,-23.5);label('VVIP gallery',38,5.5,-14);
- label('VVIP entrance',36,13,D/2+1);label('Red carpet aisle',120,1.5,0);label('400 chairs',84,4,15);label('Hall entrance arch',L-2,17,0);label('Car-drop arch',L+28,17,0);label('Photo booth (lobby)',125,10,D/2+16)}
+ label('VVIP entrance',36,13,D/2+1);label('Red carpet aisle',120,1.5,0);label('400 chairs',84,4,15);label('10 round tables',140,6,16);label('Hall entrance arch',L-2,17,0);label('Car-drop arch',L+28,17,0);label('Photo booth (lobby)',125,10,D/2+16)}
 
 const BUILD={haldi,sangeet,wedding};
 function esc(t){return String(t).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}
