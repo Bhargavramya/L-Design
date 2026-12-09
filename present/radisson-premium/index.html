@@ -17,6 +17,16 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Poppins,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.quote{padding:6px max(4vw,16px) 40px;max-width:1240px}
+.quote h2{font-size:22px;color:var(--red);margin-bottom:10px}
+.qt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.qt th,.qt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.qt th{font-size:13px;color:var(--mute);font-weight:600}.qt td.r,.qt th.r{text-align:right;white-space:nowrap}
+.qt tr.tot td{font-weight:700;color:var(--red);border-bottom:0}.qt small{color:var(--mute)}
+.qnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px;margin-top:16px}
+.qnotes h3{font-size:17px;color:var(--gold);margin:0 0 6px}.qnotes ol{margin:0;padding-left:20px}.qnotes li{margin:3px 0}
+.dl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;margin-top:16px}
+.qlink{display:inline-block;margin-top:6px;color:var(--gold);font-weight:600;font-size:14px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
@@ -38,6 +48,7 @@ h1{font-size:clamp(26px,4.2vw,40px);margin-top:4px}
     <div class="brand">Lalitha Event Decors <span>· Premium package</span></div>
     <h1 id="ttl">Haldi on Savanna Lawn</h1>
     <div class="sub" id="sub">Tue 23 Feb 2027, 4:00 PM · Radisson Blu Vizag</div>
+    <a class="qlink" href="#quotation" onclick="document.getElementById('quotation').scrollIntoView({behavior:'smooth'});return false">See the Premium quotation</a>
   </div>
   <div class="tabs" role="tablist" aria-label="Choose event">
     <button role="tab" id="t-haldi" data-s="haldi">Haldi</button>
@@ -75,6 +86,13 @@ h1{font-size:clamp(26px,4.2vw,40px);margin-top:4px}
   <div><h2>What this setup includes</h2><ul id="items"></ul></div>
   <div class="facts"><dl id="facts"></dl>
     <p class="note">Concept model built from Plan 1. Sizes are in feet; flowers, drapes and props are simplified shapes, so the final look will follow the reference photos.</p></div>
+</section>
+<section class="quote" id="quotation">
+  <h2>Premium décor quotation</h2>
+  <table class="qt"><thead><tr><th>Event</th><th>Date</th><th class="r">Package price</th></tr></thead>
+  <tbody><tr><td><b>Pelli Koduku</b><br><small>Radisson Blu Resort (area to be confirmed)</small></td><td>Tue 23 Feb, morning</td><td class="r">₹75,000</td></tr><tr><td><b>Haldi</b><br><small>Savanna Lawn</small></td><td>Tue 23 Feb, 4:00 PM</td><td class="r">₹3,25,000</td></tr><tr><td><b>Sangeet</b><br><small>Krishna + Gosthani halls</small></td><td>Tue 23 Feb, 7:00 PM</td><td class="r">₹4,75,000</td></tr><tr><td><b>Wedding</b><br><small>All 3 halls</small></td><td>Wed 24 Feb, muhurtham 10:17 AM</td><td class="r">₹10,00,000</td></tr><tr><td><b>Pathway décor</b><br><small>Radisson pathways used for the events</small></td><td>Tue 23 – Wed 24 Feb</td><td class="r">₹75,000</td></tr><tr><td><b>Lunch</b><br><small>Dining area</small></td><td>Wed 24 Feb, after the wedding</td><td class="r">₹50,000</td></tr><tr class="tot"><td>Grand total (GST extra)</td><td></td><td class="r">₹20,00,000</td></tr></tbody></table>
+  <div class="qnotes"><div><h3>Notes</h3><ol><li>We use natural flowers only.</li><li>No puja materials or puja flowers will be supplied by us.</li><li>Mehandi, tattoo, flower garlands and jasmine flower packing are not included.</li><li>Bouquets for VIP guests are not included.</li><li>Chairs and round tables will be provided by Radisson.</li><li>A generator for power is included at every event.</li><li>The final look may vary from the reference images.</li><li>Flower prices may change with market rates near the event date, since February is peak wedding season.</li><li>Setup and takedown times will be as agreed with Radisson.</li></ol></div><div><h3>Terms</h3><ol><li>Prices are package prices per event. GST is not included.</li><li>Advance to confirm the booking and balance due as agreed.</li><li>Any items or changes beyond this list will be quoted separately.</li></ol></div></div>
+  <a class="dl" href="Quotation_Premium_Radisson_Vizag_Feb_2027.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download quotation (PDF)</a>
 </section>
 <footer style="padding:18px max(4vw,16px) 30px;border-top:1px solid var(--line);color:var(--mute);font-size:14px"><b style="color:var(--red)">Lalitha Event Decors</b> · B. Bhargav · 8686612186 · <a href="https://www.lalithaeventdecors.com" style="color:var(--gold)">www.lalithaeventdecors.com</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -314,9 +332,9 @@ function wedding(){lights(0xfff8ec,0x8a7a66,.8,.7);
  ledWall(34,-23.5,Math.PI/4,'Shubha Vivaham','#b0476e','#7fae5a');
  const sof=[];for(let r=0;r<3;r++)for(let z=-22;z<=-6;z+=4)sof.push([33+r*5,1,z]);for(let r=0;r<3;r++)for(let z=6;z<=22;z+=4)sof.push([33+r*5,1,z]);
  inst(new THREE.BoxGeometry(2.6,1.4,3.4),mat('#f4ead6'),sof);inst(new THREE.BoxGeometry(.6,2.6,3.4),mat('#d4af37',GOLD),sof.map(s=>[s[0]+1.4,1,s[2]]));
- const posts=[];for(let x=30;x<=46;x+=4){posts.push([x,1.6,-24]);posts.push([x,1.6,-4])}for(let z=-24;z<=-4;z+=4)posts.push([46,1.6,z]);
+ const posts=[];[30,33,39,42,46].forEach(x=>posts.push([x,1.6,24]));for(let x=30;x<=46;x+=4)posts.push([x,1.6,4]);for(let z=4;z<=24;z+=4)posts.push([46,1.6,z]);
  inst(new THREE.CylinderGeometry(.15,.15,3.2,10),mat('#d4af37',GOLD),posts);
- box(16,.15,.15,'#8b1a1a',38,3,-24);box(16,.15,.15,'#8b1a1a',38,3,-4);box(.15,.15,20,'#8b1a1a',46,3,-14);
+ box(3,.15,.15,'#8b1a1a',31.5,3,24);box(7,.15,.15,'#8b1a1a',42.5,3,24);box(16,.15,.15,'#8b1a1a',38,3,4);box(.15,.15,20,'#8b1a1a',46,3,14);
  box(L-48,.08,6,'#b3122a',(L+48)/2,0,0);box(5,.08,24,'#b3122a',36,0,16.6);
  const ch=[];for(let r=0;r<20;r++){const x=52+r*3.2;for(let z=4.5;z<=26;z+=2.2){ch.push([x,z,Math.PI]);ch.push([x,-z,Math.PI])}}chairs(ch,'#efe3c6');
  roundTables([[124,10],[124,22],[140,10],[140,22],[156,16],[124,-10],[124,-22],[140,-10],[140,-22],[156,-16]],'#fbf6ec',['#f4a6b8','#ffffff','#7fae5a'],'#c9a227');
@@ -326,7 +344,7 @@ function wedding(){lights(0xfff8ec,0x8a7a66,.8,.7);
  box(L,.2,24,'#e7dccb',L/2,-.2,D/2+12.6);box(16,8,.6,'#f4ead6',125,0,D/2+16);
  const pb=[];for(let x=117;x<=133;x+=.4)for(let k=0;k<2;k++)pb.push([x,8.3+rnd()*.6,D/2+15.4,.5]);for(let y=0;y<8;y+=.4)for(let k=0;k<2;k++){pb.push([117+rnd()*.4,y,D/2+15.4,.5]);pb.push([133-rnd()*.4,y,D/2+15.4,.5])}flowers(pb,RC);
  label('Mandap canopy',CX,23.5,0);label('Ivory arch with Ganesha',2,17.5,0);label('Gold jali wings',2.6,16.5,-14);label('Carved gold pillars',19,19.5,23);
- label('Stage 56 × 24 × 3 ft',24,4.6,-14);label('Steps 8 ft',27,3.6,24);label('LED wall 12 × 8 ft',34,14.5,-23.5);label('VVIP gallery',38,5.5,-14);
+ label('Stage 56 × 24 × 3 ft',24,4.6,-14);label('Steps 8 ft',27,3.6,24);label('LED wall 12 × 8 ft',34,14.5,-23.5);label('VVIP gallery',38,5.5,14);
  label('VVIP entrance',36,13,D/2+1);label('Red carpet aisle',120,1.5,0);label('400 chairs',84,4,15);label('10 round tables',140,6,16);label('Hall entrance arch',L-2,17,0);label('Car-drop arch',L+28,17,0);label('Photo booth (lobby)',125,10,D/2+16)}
 
 const BUILD={haldi,sangeet,wedding};
