@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1026">
+<title>Wedding décor 3D walkthrough · Lalitha Event Decors</title>
+<meta name="description" content="A night walkthrough of the outdoor wedding décor: entrance, runway, mandap, seating, dining and exit.">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fbf7ef,#16110e);--ink:light-dark(#211a15,#f4ece1);--mute:light-dark(#6b5d50,#b9aa98);--red:#d90a16;--gold:light-dark(#8a6a12,#e0bd5c);--card:light-dark(#ffffff,#221a15);--line:light-dark(#eadfce,#3a2e25)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Poppins,Inter,sans-serif;line-height:1.12;text-wrap:balance;margin:0}
+.top{padding:16px max(4vw,16px) 12px}
+h1{font-size:clamp(24px,3.6vw,36px)}
+.logo{width:min(250px,62vw);height:auto;display:block;margin:0 0 12px}
+.paused .logo{margin:0 auto 20px}
+footer{padding:18px max(4vw,16px) 30px;border-top:1px solid var(--line);color:var(--mute)}footer b{color:var(--ink)}
+.top{position:relative}.call{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin-bottom:12px}
+footer a,.paused a{color:var(--red);font-weight:600}
+.badge{position:absolute;right:14px;top:14px;width:148px;background:rgba(255,255,255,.95);border-radius:14px;padding:9px 10px 6px;text-align:center;text-decoration:none;color:#211a15;z-index:2}.badge img{width:100%;height:auto;display:block}.badge b{display:block;font-size:15px;line-height:1.5;margin-top:3px;white-space:nowrap}
+.stage.full .badge{top:calc(14px + env(safe-area-inset-top))}
+@media(min-width:701px){.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:28px}.top .logo{width:180px;margin:0;grid-row:1/3}.top h1{grid-column:2;grid-row:1;align-self:end}.top .sub{grid-column:2;grid-row:2}.top .call{grid-column:3;grid-row:1/3;align-self:center;margin:0}}
+@media(max-width:700px){.say{max-width:calc(100% - 144px)!important}.badge{width:108px;padding:7px 7px 4px}.badge b{font-size:13px}.top{padding-bottom:10px}.logo{width:min(200px,54vw)!important}}
+.sub{color:var(--mute);font-size:15px;margin-top:4px}
+.stage{position:relative;height:clamp(460px,calc(100dvh - 215px),860px);margin:0 max(4vw,16px);border-radius:18px;overflow:hidden;background:#0b1026}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-weight:600;color:#ffe3a1;background:#0b1026;z-index:3}
+.lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab span{position:absolute;left:0;top:0;background:rgba(20,10,14,.82);color:#fff;font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.say{position:absolute;left:14px;top:14px;max-width:min(400px,calc(100% - 28px));background:rgba(16,9,16,.72);color:#fff;border-radius:14px;padding:10px 14px;pointer-events:none}
+.say b{font:600 17px Poppins,sans-serif;color:#ffd98a;display:block}.say span{font-size:14px;line-height:1.4;display:block}
+.ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button{min-height:46px;padding:0 16px;border-radius:13px;border:0;background:rgba(255,255,255,.94);color:#2a1f17;font:600 15px Inter,sans-serif;display:inline-flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+.ctl button[aria-pressed=true]:not(#play){background:#d90a16;color:#fff}
+.ctl svg{width:20px;height:20px;flex:none}
+.ctl input{flex:1 1 120px;height:34px;margin:0;accent-color:#ffc93a}
+.hint{position:absolute;left:14px;bottom:68px;color:#fff;font-size:13px;background:rgba(16,9,16,.6);padding:4px 10px;border-radius:999px;pointer-events:none;max-width:calc(100% - 28px)}
+.pad{position:absolute;right:20px;bottom:84px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);touch-action:none;display:grid;place-items:center}
+.pad i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.9);display:block;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.pad{display:none}}
+.stage.full{position:fixed;inset:0;height:100dvh;margin:0;border-radius:0;z-index:60}
+.stage.full .say{top:calc(14px + env(safe-area-inset-top))}.stage.full .ctl{bottom:calc(12px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+.stops{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px) 6px;scrollbar-width:thin}
+.stops button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.stops button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1c0709)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+.info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 40px;padding:22px max(4vw,16px) 36px;max-width:1240px}
+.info h2{font-size:21px;color:var(--red);margin-bottom:8px}
+.info ul{margin:0;padding-left:20px}.info li{margin:5px 0}
+.info img{width:100%;border-radius:14px;display:block}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.stage{margin:0;border-radius:0;height:calc(100dvh - 330px);min-height:440px}.ctl{gap:6px}.ctl button{padding:0 12px;font-size:14px}#play svg{display:none}.ctl input{order:-1;flex-basis:100%}.hint{bottom:112px}.pad{bottom:146px}.ctl button.ic span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>html.chk body{visibility:hidden}
+.paused{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:24px;font-family:Inter,sans-serif;background:#fbf7ef;color:#211a15}
+.paused h1{font:700 24px Poppins,sans-serif;margin:0 0 8px}.paused p{margin:4px 0;color:#6b5d50}</style>
+<script>document.documentElement.classList.add('chk');
+(function(){var done=false;function show(){if(done)return;done=true;document.documentElement.classList.remove('chk')}
+setTimeout(show,3000);
+fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{live:true}}).then(function(j){
+ if(j&&j.live===false){var go=function(){document.body.innerHTML='<div class="paused"><div><img class="logo" src="logo.png" alt="Lalitha Event Decors"><h1>This presentation is paused</h1><p>Please contact Lalitha Event Decors for the latest design.</p><p><a href="tel:+918686612186">86866 12186</a></p></div></div>';done=false;show()};
+  if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}else show()}).catch(show)})();</script>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="logo.png" alt="Lalitha Event Decors" width="387" height="160">
+  <a class="call" href="tel:+918686612186">Call 86866 12186</a>
+  <h1>Your wedding décor, in 3D</h1>
+  <div class="sub">10 and 11 February 2027 · Outdoor venue at night</div>
+</header>
+<main>
+<div class="stage" id="stage">
+  <div class="lab" id="lab" hidden></div>
+  <div class="say" aria-live="polite"><b id="capT">Entrance</b><span id="cap"></span></div>
+  <a class="badge" href="tel:+918686612186" aria-label="Lalitha Event Decors, call 86866 12186"><img src="logo.png" alt=""><b>86866 12186</b></a>
+  <div class="hint" id="hint"></div>
+  <div class="pad" id="pad" hidden aria-label="Walk"><i id="nub"></i></div>
+  <div class="ctl" id="bar">
+    <button id="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="playI" d="M8 5l11 7-11 7z"/></svg><span id="playT">Play tour</span></button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the tour">
+    <button id="walk" aria-pressed="false">Walk yourself</button>
+    <button id="top" aria-pressed="false">Full view</button>
+    <button id="full" class="ic" aria-pressed="false" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="load" id="load">Lighting up the venue…</div>
+</div>
+<nav class="stops" aria-label="Go to an area"><button data-go="Entrance" aria-pressed="false">Entrance</button><button data-go="Runway" aria-pressed="false">Runway</button><button data-go="Walkway" aria-pressed="false">Walkway</button><button data-go="Mandap" aria-pressed="false">Mandap</button><button data-go="Family seating" aria-pressed="false">Family seating</button><button data-go="Arch" aria-pressed="false">Arch</button><button data-go="Main seating" aria-pressed="false">Main seating</button><button data-go="Dining" aria-pressed="false">Dining</button><button data-go="Buffet" aria-pressed="false">Buffet</button><button data-go="Exit" aria-pressed="false">Exit</button><button data-go="Water side" aria-pressed="false">Water side</button><button data-go="Full view" aria-pressed="false">Full view</button></nav>
+<section class="info">
+  <div><h2>What you see in the walkthrough</h2><ul>
+    <li>Entrance arch with fresh flowers and two framed banners</li>
+    <li>Closed runway with draped walls, flower pillars and hanging flower strings</li>
+    <li>Stage of 40 × 20 ft with an elephant-panel front and the temple-style mandap</li>
+    <li>Yellow and white flower work, garlands and flower strings on the mandap</li>
+    <li>White cloth on all side walls, with flower garlands</li>
+    <li>Carpet across the venue, with red walkways and green seating areas</li>
+    <li>Family seating near the stage, and main seating with a large screen</li>
+    <li>Dining with round tables, buffet counters, light strings and cloth above</li>
+    <li>Three flood light towers, and flood lights fixed on the side walls</li>
+    <li>Lamps on the water, with a lit barricade around it</li>
+    <li>Separate exit arch, and an emergency exit</li></ul></div>
+  <div><h2>Mandap reference</h2><img src="ref/mandap.jpg" alt="Reference photo of a temple-style mandap with yellow and white flowers and elephant panels" loading="lazy">
+    <p class="note">This is a concept model. Sizes will be confirmed on site, and flowers, drapes and people are simplified, so the final look will follow the reference photo.</p></div>
+</section>
+</main>
+<footer><b>Lalitha Event Decors</b> · B. Bhargav · <a href="tel:+918686612186">86866 12186</a> · <a href="https://www.lalithaeventdecors.com">www.lalithaeventdecors.com</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="scene.js?v=129"></script>
+</body>
+</html>
