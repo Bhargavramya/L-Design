@@ -178,8 +178,6 @@ box(.8,9.4,13.6,lam(0x111114),1.6,4,86);[-6,6].forEach(z=>box(.7,4,.7,lam(0x555a
  const sw=(x1,x2,z,c)=>{const g=new THREE.PlaneGeometry(x2-x1,5,30,4),p=g.attributes.position,H=(x2-x1)/2;for(let i=0;i<p.count;i++){const u=(p.getX(i)+H)/(2*H)*3%1;p.setZ(i,-Math.sin(u*Math.PI)*2.4-Math.cos(p.getY(i)/2.5*1.57)*.6)}g.computeVertexNormals();const m=add(g,lam(c,{side:THREE.DoubleSide,transparent:true,emissive:c===0xffffff?0x2c2216:0x331b01}),(x1+x2)/2,16.4,z);m.rotation.x=-Math.PI/2;if(!ROOF.includes(m.material))ROOF.push(m.material)};
  [76,89,102,115,128,141].forEach((z,i)=>sw(1,z<91?94:109,z,i%2?0xf5b91f:0xffffff));
  for(let z=2;z<70;z+=6.8)line([90.5,15.8,z],[109.6,12.4,z],1.2);[1,24,47,69.5].forEach(z=>cyl(.18,.22,12.8,lam(0xd9b45a),109.5,0,z,8))}
-/* decor and changing room corner */
-{const m=lam(0x7a1236,{side:THREE.DoubleSide,emissive:0x2a0512});add(new THREE.PlaneGeometry(20,9),m,104,4.5,10,-Math.PI/2);add(new THREE.PlaneGeometry(6,9),m,107,4.5,20);swag([103.8,8.8,0],[103.8,8.8,20],.8,MARI,.2,.34)}
 /* parked cars, power generator outside */
 [[-26,40,0x8f949c],[-26,58,0xe8e8ea],[-26,-34,0x7a1f28],[-26,76,0x2f3e57]].forEach(([x,z,c])=>{box(5.8,2.1,14,lam(c),x,1,z);box(5,1.9,7.5,lam(0x1b222c),x,3.1,z-.5);[-2.6,2.6].forEach(a=>[-4.4,4.4].forEach(b=>{const w=add(new THREE.CylinderGeometry(1.05,1.05,.7,14),lam(0x0c0c0e),x+a,1.05,z+b);w.rotation.z=Math.PI/2}))});
 
@@ -250,7 +248,7 @@ let mode='tour',play=true,T=0,yaw=0,pitch=0,fly=null,labelsOn=true;const pos=new
 const sm=u=>u*u*(3-2*u);
 function tourAt(t,p,l){let i=1;while(i<CUM.length-1&&CUM[i]<t)i++;const u=Math.min(1,Math.max(0,(t-CUM[i-1])/DUR[i])),n=TOUR.length-1;p.copy(PC.getPoint((i-1+u)/n));l.lerpVectors(TT[i-1],TT[i],sm(u));return u>.55?i:i-1}
 /* places a visitor may stand while walking freely: x1,z1,x2,z2 */
-const FREE=[[-30,.8,0,9.2],[-30,-10,-6,120],[-1,1.2,71,8.8],[70,1,103,14],[90.8,1,100.2,69],[71.2,59.5,109,69],[84.9,68,93.1,72],[78.5,70.9,94.2,149],[1,99.9,94.5,141.5],[1,99.9,109,141.5],[95.5,90.8,109,141.5],[-30,105.8,2,114.2]];
+const FREE=[[-30,.8,0,9.2],[-30,-10,-6,120],[-1,1.2,71,8.8],[70,1,108.6,22.6],[90.8,1,100.2,69],[71.2,59.5,109,69],[84.9,68,93.1,72],[78.5,70.9,94.2,149],[1,99.9,94.5,141.5],[1,99.9,109,141.5],[95.5,90.8,109,141.5],[-30,105.8,2,114.2]];
 const free=(x,z)=>FREE.some(r=>x>=r[0]&&x<=r[2]&&z>=r[1]&&z<=r[3])&&!(x>94.5&&z>69.9&&z<90.5);
 const cap=$('cap'),capT=$('capT'),bar=$('bar'),chips=[...document.querySelectorAll('[data-go]')];let shown='';
 function say(i){const t=TOUR[i];if(shown===t[2])return;shown=t[2];capT.textContent=t[2];cap.textContent=t[3];chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===t[2]))}
