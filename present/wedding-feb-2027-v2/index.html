@@ -5,15 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1026">
-<title>Wedding décor 3D walkthrough</title>
+<title>Wedding décor 3D walkthrough · S.S Events &amp; Catering</title>
 <meta name="description" content="A night walkthrough of the outdoor wedding décor: entrance, runway, mandap, seating, food area and exit.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#16110e);--ink:light-dark(#211a15,#f4ece1);--mute:light-dark(#6b5d50,#b9aa98);--red:light-dark(#9c1c3c,#ff7d93);--gold:light-dark(#8a6a12,#e0bd5c);--card:light-dark(#ffffff,#221a15);--line:light-dark(#eadfce,#3a2e25)}
+:root{color-scheme:light;--bg:light-dark(#fbf7ef,#16110e);--ink:light-dark(#211a15,#f4ece1);--mute:light-dark(#6b5d50,#b9aa98);--red:#b00d55;--gold:light-dark(#8a6a12,#e0bd5c);--card:light-dark(#ffffff,#221a15);--line:light-dark(#eadfce,#3a2e25)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Poppins,Inter,sans-serif;line-height:1.12;text-wrap:balance;margin:0}
 .top{padding:16px max(4vw,16px) 12px}
 h1{font-size:clamp(24px,3.6vw,36px)}
+.logo{width:min(250px,62vw);height:auto;display:block;margin:0 0 12px}
+.paused .logo{margin:0 auto 20px}
+footer{padding:18px max(4vw,16px) 30px;border-top:1px solid var(--line);color:var(--mute)}footer b{color:var(--ink)}
 .sub{color:var(--mute);font-size:15px;margin-top:4px}
 .stage{position:relative;height:clamp(460px,74dvh,860px);margin:0 max(4vw,16px);border-radius:18px;overflow:hidden;background:#0b1026}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -24,7 +27,7 @@ h1{font-size:clamp(24px,3.6vw,36px)}
 .say b{font:600 17px Poppins,sans-serif;color:#ffd98a;display:block}.say span{font-size:14px;line-height:1.4;display:block}
 .ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ctl button{min-height:46px;padding:0 16px;border-radius:13px;border:0;background:rgba(255,255,255,.94);color:#2a1f17;font:600 15px Inter,sans-serif;display:inline-flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
-.ctl button[aria-pressed=true]:not(#play){background:#9c1c3c;color:#fff}
+.ctl button[aria-pressed=true]:not(#play){background:#b00d55;color:#fff}
 .ctl svg{width:20px;height:20px;flex:none}
 .ctl input{flex:1 1 120px;height:34px;margin:0;accent-color:#ffc93a}
 .hint{position:absolute;left:14px;bottom:68px;color:#fff;font-size:13px;background:rgba(16,9,16,.6);padding:4px 10px;border-radius:999px;pointer-events:none;max-width:calc(100% - 28px)}
@@ -43,7 +46,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e0a5
 .info ul{margin:0;padding-left:20px}.info li{margin:5px 0}
 .info img{width:100%;border-radius:14px;display:block}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
-@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.stage{margin:0;border-radius:0;height:calc(100dvh - 224px);min-height:440px}.ctl{gap:6px}.ctl button{padding:0 12px;font-size:14px}#play svg{display:none}.ctl input{order:-1;flex-basis:100%}.hint{bottom:112px}.pad{bottom:146px}.ctl button.ic span{display:none}}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.stage{margin:0;border-radius:0;height:calc(100dvh - 300px);min-height:440px}.ctl{gap:6px}.ctl button{padding:0 12px;font-size:14px}#play svg{display:none}.ctl input{order:-1;flex-basis:100%}.hint{bottom:112px}.pad{bottom:146px}.ctl button.ic span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,11 +58,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e0a5
 (function(){var done=false;function show(){if(done)return;done=true;document.documentElement.classList.remove('chk')}
 setTimeout(show,3000);
 fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{live:true}}).then(function(j){
- if(j&&j.live===false){var go=function(){document.body.innerHTML='<div class="paused"><div><h1>This presentation is paused</h1><p>Please contact your event planner for the latest design.</p></div></div>';done=false;show()};
+ if(j&&j.live===false){var go=function(){document.body.innerHTML='<div class="paused"><div><img class="logo" src="logo.png" alt="S.S Events & Catering"><h1>This presentation is paused</h1><p>Please contact S.S Events & Catering for the latest design.</p></div></div>';done=false;show()};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}else show()}).catch(show)})();</script>
 </head>
 <body>
 <header class="top">
+  <img class="logo" src="logo.png" alt="S.S Events & Catering. One Stop. Hassle Free." width="900" height="507">
   <h1>Your wedding décor, in 3D</h1>
   <div class="sub">10 and 11 February 2027 · Outdoor venue at night</div>
 </header>
@@ -96,6 +100,7 @@ fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.
     <p class="note">This is a concept model. Sizes will be confirmed on site, and flowers, drapes and people are simplified, so the final look will follow the reference photo.</p></div>
 </section>
 </main>
+<footer><b>S.S Events &amp; Catering</b> · One Stop. Hassle Free.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="scene.js"></script>
