@@ -1,4 +1,4 @@
-/* Lalitha Event Decors: night walkthrough of the outdoor wedding venue.
+/* Night walkthrough of the outdoor wedding venue.
    1 unit = 1 ft. x runs left to right on the site plan, z runs top (house side) to bottom, y is up. */
 (()=>{
 const $=i=>document.getElementById(i),stageEl=$('stage');

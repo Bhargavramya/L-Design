@@ -609,8 +609,10 @@ body.focus #focusExit{display:grid}
     <div class="hrow"><h4>Client 3D presentations</h4><span>Share the link with your customer</span></div>
     <div class="pres"><a class="hnew" href="present/radisson-premium/" target="_blank" rel="noopener" style="text-decoration:none;background:#8a6a12"><svg class="i"><use href="#i-folder"/></svg><span>Radisson Vizag – Quote 1<small>Haldi, Sangeet, Wedding and Lunch · 23–24 Feb 2027</small></span></a>
       <div class="prow"><span class="ppill" data-pill>Checking link…</span><button class="pbtn" data-pres="present/radisson-premium" disabled>…</button></div></div>
-    <div class="pres"><a class="hnew" href="present/wedding-feb-2027/" target="_blank" rel="noopener" style="text-decoration:none;background:#8a6a12"><svg class="i"><use href="#i-folder"/></svg><span>Outdoor wedding – 3D walkthrough<small>Entrance to mandap to dining, at night · 10–11 Feb 2027</small></span></a>
+    <div class="pres"><a class="hnew" href="present/wedding-feb-2027/" target="_blank" rel="noopener" style="text-decoration:none;background:#8a6a12"><svg class="i"><use href="#i-folder"/></svg><span>Outdoor wedding – Plan 1<small>Round tables, LED wall and maroon cloth · 10–11 Feb 2027</small></span></a>
       <div class="prow"><span class="ppill" data-pill>Checking link…</span><button class="pbtn" data-pres="present/wedding-feb-2027" disabled>…</button></div></div>
+    <div class="pres"><a class="hnew" href="present/wedding-feb-2027-v2/" target="_blank" rel="noopener" style="text-decoration:none;background:#8a6a12"><svg class="i"><use href="#i-folder"/></svg><span>Outdoor wedding – Plan 2<small>Open buffet, white cloth and flood lights · 10–11 Feb 2027</small></span></a>
+      <div class="prow"><span class="ppill" data-pill>Checking link…</span><button class="pbtn" data-pres="present/wedding-feb-2027-v2" disabled>…</button></div></div>
     <div class="hrow"><h4>My designs</h4><span id="homeCount"></span></div>
     <input id="homeSearch" type="search" placeholder="Search designs" aria-label="Search designs" hidden>
     <div class="hgrid" id="homeList"></div>
@@ -3921,7 +3923,7 @@ function openSkpHelp(){ toast('A .skp file can only be opened by SketchUp. In Sk
 
 $('#daeFile').addEventListener('change',e=>{ const f=e.target.files; if(f&&f.length) importSketchUp(f).catch(err=>bad('Could not open that file: '+err.message)); e.target.value=''; });
 /* ===================== Round 4: settings, quotation, stock, PDF, favourites ===================== */
-const APP_VER='v1.24';
+const APP_VER='v1.25';
 const SET={rates:{},stock:{},favs:[],recent:[],lib:null,_u:0};
 async function settingsLoad(){
   let v=await idbReq('readonly',st=>st.get('settings'));
