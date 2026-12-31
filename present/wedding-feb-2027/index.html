@@ -17,8 +17,14 @@ h1{font-size:clamp(24px,3.6vw,36px)}
 .logo{width:min(250px,62vw);height:auto;display:block;margin:0 0 12px}
 .paused .logo{margin:0 auto 20px}
 footer{padding:18px max(4vw,16px) 30px;border-top:1px solid var(--line);color:var(--mute)}footer b{color:var(--ink)}
+.top{position:relative}.call{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin-bottom:12px}
+footer a,.paused a{color:var(--red);font-weight:600}
+.badge{position:absolute;right:14px;top:14px;width:148px;background:rgba(255,255,255,.95);border-radius:14px;padding:9px 10px 6px;text-align:center;text-decoration:none;color:#211a15;z-index:2}.badge img{width:100%;height:auto;display:block}.badge b{display:block;font-size:15px;line-height:1.5;margin-top:3px;white-space:nowrap}
+.stage.full .badge{top:calc(14px + env(safe-area-inset-top))}
+@media(min-width:701px){.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:28px}.top .logo{width:180px;margin:0;grid-row:1/3}.top h1{grid-column:2;grid-row:1;align-self:end}.top .sub{grid-column:2;grid-row:2}.top .call{grid-column:3;grid-row:1/3;align-self:center;margin:0}}
+@media(max-width:700px){.say{max-width:calc(100% - 144px)!important}.badge{width:108px;padding:7px 7px 4px}.badge b{font-size:13px}.top{padding-bottom:10px}.logo{width:min(200px,54vw)!important}}
 .sub{color:var(--mute);font-size:15px;margin-top:4px}
-.stage{position:relative;height:clamp(460px,74dvh,860px);margin:0 max(4vw,16px);border-radius:18px;overflow:hidden;background:#0b1026}
+.stage{position:relative;height:clamp(460px,calc(100dvh - 215px),860px);margin:0 max(4vw,16px);border-radius:18px;overflow:hidden;background:#0b1026}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-weight:600;color:#ffe3a1;background:#0b1026;z-index:3}
 .lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -46,7 +52,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e0a5
 .info ul{margin:0;padding-left:20px}.info li{margin:5px 0}
 .info img{width:100%;border-radius:14px;display:block}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
-@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.stage{margin:0;border-radius:0;height:calc(100dvh - 300px);min-height:440px}.ctl{gap:6px}.ctl button{padding:0 12px;font-size:14px}#play svg{display:none}.ctl input{order:-1;flex-basis:100%}.hint{bottom:112px}.pad{bottom:146px}.ctl button.ic span{display:none}}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}.stage{margin:0;border-radius:0;height:calc(100dvh - 330px);min-height:440px}.ctl{gap:6px}.ctl button{padding:0 12px;font-size:14px}#play svg{display:none}.ctl input{order:-1;flex-basis:100%}.hint{bottom:112px}.pad{bottom:146px}.ctl button.ic span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,12 +64,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e0a5
 (function(){var done=false;function show(){if(done)return;done=true;document.documentElement.classList.remove('chk')}
 setTimeout(show,3000);
 fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{live:true}}).then(function(j){
- if(j&&j.live===false){var go=function(){document.body.innerHTML='<div class="paused"><div><img class="logo" src="logo.png" alt="S.S Events & Catering"><h1>This presentation is paused</h1><p>Please contact S.S Events & Catering for the latest design.</p></div></div>';done=false;show()};
+ if(j&&j.live===false){var go=function(){document.body.innerHTML='<div class="paused"><div><img class="logo" src="ss-events-logo.png" alt="S.S Events & Catering"><h1>This presentation is paused</h1><p>Please contact S.S Events & Catering for the latest design.</p><p><a href="tel:+916302480590">63024 80590</a></p></div></div>';done=false;show()};
   if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}else show()}).catch(show)})();</script>
 </head>
 <body>
 <header class="top">
-  <img class="logo" src="logo.png" alt="S.S Events & Catering. One Stop. Hassle Free." width="900" height="507">
+  <img class="logo" src="ss-events-logo.png" alt="S.S Events & Catering. One Stop. Hassle Free." width="900" height="507">
+  <a class="call" href="tel:+916302480590">Call 63024 80590</a>
   <h1>Your wedding décor, in 3D</h1>
   <div class="sub">10 and 11 February 2027 · Outdoor venue at night</div>
 </header>
@@ -71,6 +78,7 @@ fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.
 <div class="stage" id="stage">
   <div class="lab" id="lab" hidden></div>
   <div class="say" aria-live="polite"><b id="capT">Entrance</b><span id="cap"></span></div>
+  <a class="badge" href="tel:+916302480590" aria-label="S.S Events & Catering, call 63024 80590"><img src="ss-events-logo.png" alt=""><b>63024 80590</b></a>
   <div class="hint" id="hint"></div>
   <div class="pad" id="pad" hidden aria-label="Walk"><i id="nub"></i></div>
   <div class="ctl" id="bar">
@@ -99,9 +107,9 @@ fetch('status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.
     <p class="note">This is a concept model. Sizes will be confirmed on site, and flowers, drapes and people are simplified, so the final look will follow the reference photo.</p></div>
 </section>
 </main>
-<footer><b>S.S Events &amp; Catering</b> · One Stop. Hassle Free.</footer>
+<footer><b>S.S Events &amp; Catering</b> · One Stop. Hassle Free. · <a href="tel:+916302480590">63024 80590</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="scene.js"></script>
+<script src="scene.js?v=128"></script>
 </body>
 </html>
